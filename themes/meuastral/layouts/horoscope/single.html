@@ -10,7 +10,7 @@
 {{- $elementLabel := cond $isEnglish "Element" "Elemento" -}}
 {{- $modalityLabel := cond $isEnglish "Modality" "Modalidade" -}}
 {{- $planetLabel := cond $isEnglish "Ruling planet" "Planeta regente" -}}
-{{- $interactiveLabel := cond $isEnglish "Open the interactive reading" "Abrir a consulta interativa" -}}
+{{- $interactiveLabel := cond $isEnglish "Read this sign in My reading" "Ver este signo em Minha leitura" -}}
 {{- $biorhythmLabel := cond $isEnglish "Check your biorhythm" "Consultar biorritmo" -}}
 {{- $mastersLabel := cond $isEnglish "Find your ascended master" "Ver mestres ascensionados" -}}
 {{- $allSignsLabel := cond $isEnglish "See all signs" "Ver todos os signos" -}}
@@ -51,7 +51,7 @@
       {{ .Content }}
     </div>
     <div class="resource-links">
-      <a href="{{ "/" | relLangURL }}#consulta-interativa">{{ $interactiveLabel }}</a>
+      <a href="{{ "/" | relLangURL }}?sign={{ .Params.sign }}#consulta-interativa">{{ $interactiveLabel }}</a>
       {{ with .Site.GetPage "/biorhythm-calculator" }}<a href="{{ .RelPermalink }}">{{ $biorhythmLabel }}</a>{{ end }}
       {{ with .Site.GetPage "/biorritmo" }}<a href="{{ .RelPermalink }}">{{ $biorhythmLabel }}</a>{{ end }}
       {{ with .Site.GetPage "/ascended-masters" }}<a href="{{ .RelPermalink }}">{{ $mastersLabel }}</a>{{ end }}

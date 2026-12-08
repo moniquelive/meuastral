@@ -25,5 +25,5 @@ all =
                         Locale.copy (Locale.fromString "pt-BR")
                 in
                 [ copy.birthdayTitle, copy.ascentMasterTitle ]
-                    |> Expect.equal [ "Data do meu aniversário", "Mestre ascensionado" ]
+                    |> Expect.equal [ "Data de nascimento", "Mestre ascensionado" ]
         ]

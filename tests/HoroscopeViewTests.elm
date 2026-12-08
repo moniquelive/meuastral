@@ -16,6 +16,7 @@ all =
             \_ ->
                 HoroscopeView.content identity
                     (Just "The daily horoscope is unavailable right now.")
+                    False
                     emptyHoroscope
                     []
                     |> Query.fromHtml
@@ -24,13 +25,14 @@ all =
             \_ ->
                 HoroscopeView.content identity
                     Nothing
+                    False
                     aries
                     [ aries ]
                     |> Query.fromHtml
                     |> Query.has [ text "Aries", text "Start something new." ]
         , test "renders accessible horoscope selection buttons" <|
             \_ ->
-                HoroscopeView.content identity Nothing aries [ aries, taurus ]
+                HoroscopeView.content identity Nothing True aries [ aries, taurus ]
                     |> Query.fromHtml
                     |> Query.has
                         [ attribute (HA.attribute "aria-label" "Aries")

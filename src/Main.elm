@@ -6,11 +6,12 @@ module Main exposing (Model, Msg(..), WidgetTab(..), init, main, update, view)
 import AscentMasterView
 import AscentMasters as AM exposing (CosmicRay)
 import BiorhythmView
+import BirthdayCalendar
 import Browser exposing (element)
 import Browser.Dom
 import Date exposing (Date, Unit(..))
 import DatePicker exposing (Msg(..))
-import DatePickerProps exposing (pickerProps)
+import DatePickerProps
 import Dict
 import Horoscope exposing (Horoscope, HoroscopeId, defaultHoroscope)
 import HoroscopeApi
@@ -45,6 +46,8 @@ type alias Model =
     , birthdayInput : String
     , birthdayError : Bool
     , isDatePickerOpen : Bool
+    , isSignPickerOpen : Bool
+    , isManualSign : Bool
     }
 
 
@@ -77,6 +80,7 @@ widgetTabFromString value =
 type alias Flags =
     { initialTab : String
     , userBirthday : Maybe String
+    , initialSign : Maybe String
     , locale : String
     }
 
@@ -89,6 +93,17 @@ init flags =
 
         initialTab =
             widgetTabFromString flags.initialTab
+
+        initialSign =
+            flags.initialSign
+                |> Maybe.andThen
+                    (\sign ->
+                        if List.member sign (List.map Tuple.first (HoroscopeRanges.ranges 2000)) then
+                            Just sign
+
+                        else
+                            Nothing
+                    )
 
         defaultCmds =
             [ Date.today |> Task.perform GotToday
@@ -110,13 +125,15 @@ init flags =
               , selectedDate = Nothing
               , horoscopes = []
               , horoscopeStatus = LoadingHoroscope
-              , selectedHoroscopeId = Nothing
+              , selectedHoroscopeId = initialSign
               , ascentMaster = Nothing
               , locale = locale
               , activeTab = initialTab
-              , birthdayInput = Maybe.withDefault "" flags.userBirthday
+              , birthdayInput = ""
               , birthdayError = False
-              , isDatePickerOpen = False
+              , isDatePickerOpen = initialSign == Nothing
+              , isSignPickerOpen = False
+              , isManualSign = initialSign /= Nothing
               }
             , Cmd.batch
                 (Cmd.map DatePickerMsg datePickerInitCmd :: defaultCmds)
@@ -132,13 +149,15 @@ init flags =
               , selectedDate = Just userDoB
               , horoscopes = []
               , horoscopeStatus = LoadingHoroscope
-              , selectedHoroscopeId = Nothing
+              , selectedHoroscopeId = initialSign
               , ascentMaster = AM.for_birthday userDoB
               , locale = locale
               , activeTab = initialTab
-              , birthdayInput = Maybe.withDefault "" flags.userBirthday
+              , birthdayInput = LocalizedDate.input locale userDoB
               , birthdayError = False
               , isDatePickerOpen = False
+              , isSignPickerOpen = False
+              , isManualSign = initialSign /= Nothing
               }
             , Cmd.batch defaultCmds
             )
@@ -168,6 +187,7 @@ type Msg
     | GotHoroscope (Result Http.Error (List Horoscope))
     | SelectHoroscopeId HoroscopeId
     | SelectWidgetTab WidgetTab
+    | ChooseSign
     | ToggleDatePicker
     | EditBirthday String
     | ApplyBirthday
@@ -196,15 +216,14 @@ update msg model =
                                     )
                     }
 
-                effectiveDate =
-                    selectedDateOrToday newModel
+                validated =
+                    { newModel
+                        | selectedHoroscopeId = preferredHoroscopeId model newModel.selectedDate
+                        , ascentMaster = Maybe.andThen AM.for_birthday newModel.selectedDate
+                        , isDatePickerOpen = model.isDatePickerOpen || (model.selectedDate /= Nothing && newModel.selectedDate == Nothing)
+                    }
             in
-            ( { newModel
-                | selectedHoroscopeId = preferredHoroscopeId model effectiveDate
-                , ascentMaster = Maybe.andThen AM.for_birthday newModel.selectedDate
-              }
-            , Cmd.none
-            )
+            ( validated, rememberReading validated )
 
         DatePickerMsg datePickerMsg ->
             DatePicker.update datePickerMsg model.datePickerData
@@ -249,27 +268,47 @@ update msg model =
 
                             else
                                 HoroscopeReady
-                        , selectedHoroscopeId = preferredHoroscopeId model (selectedDateOrToday model)
+                        , selectedHoroscopeId = preferredHoroscopeId model model.selectedDate
                       }
                     , if model.horoscopeStatus == RetryingHoroscope && not (List.isEmpty horoscopes) then
-                        Browser.Dom.focus "horoscope-reading" |> Task.attempt FocusFinished
+                        Browser.Dom.focus
+                            (if model.isSignPickerOpen then
+                                "sign-picker"
+
+                             else
+                                readingId HoroscopeTab
+                            )
+                            |> Task.attempt FocusFinished
 
                       else
                         Cmd.none
                     )
 
         SelectHoroscopeId horoscopeId ->
-            ( { model | selectedHoroscopeId = Just horoscopeId }, Cmd.none )
+            let
+                selected =
+                    { model | selectedHoroscopeId = Just horoscopeId, isSignPickerOpen = False, isDatePickerOpen = False, isManualSign = True }
+            in
+            ( selected, Cmd.batch [ rememberReading selected, focusReading HoroscopeTab ] )
+
+        ChooseSign ->
+            ( { model | activeTab = HoroscopeTab, isDatePickerOpen = False, isSignPickerOpen = True }
+            , Browser.Dom.focus "sign-picker" |> Task.attempt FocusFinished
+            )
 
         SelectWidgetTab tab ->
-            ( { model | activeTab = tab }, Cmd.none )
+            let
+                selected =
+                    { model | activeTab = tab, isSignPickerOpen = False }
+            in
+            update ToggleDatePicker selected
 
         ToggleDatePicker ->
             if model.isDatePickerOpen then
                 update CloseDatePicker model
 
             else
-                ( { model | isDatePickerOpen = True, birthdayInput = Maybe.map Date.toIsoString model.selectedDate |> Maybe.withDefault "", birthdayError = False }
+                ( { model | isDatePickerOpen = True, isSignPickerOpen = False, birthdayInput = Maybe.map (LocalizedDate.input model.locale) model.selectedDate |> Maybe.withDefault "", birthdayError = False }
                 , Browser.Dom.focus "birthday-input" |> Task.attempt FocusFinished
                 )
 
@@ -277,16 +316,16 @@ update msg model =
             ( { model | birthdayInput = value, birthdayError = False }, Cmd.none )
 
         ApplyBirthday ->
-            case Date.fromIsoString model.birthdayInput of
+            case LocalizedDate.fromInput model.locale model.birthdayInput of
                 Ok birthday ->
                     if DatePickerProps.canSelectBirthday model.today birthday then
                         applyBirthday birthday model
 
                     else
-                        ( { model | birthdayError = True }, Cmd.none )
+                        ( { model | birthdayError = True }, Browser.Dom.focus "birthday-input" |> Task.attempt FocusFinished )
 
                 Err _ ->
-                    ( { model | birthdayError = True }, Cmd.none )
+                    ( { model | birthdayError = True }, Browser.Dom.focus "birthday-input" |> Task.attempt FocusFinished )
 
         CloseDatePicker ->
             ( { model | isDatePickerOpen = False }, Browser.Dom.focus "birthday-toggle" |> Task.attempt FocusFinished )
@@ -300,27 +339,58 @@ update msg model =
 
 applyBirthday : Date -> Model -> ( Model, Cmd Msg )
 applyBirthday birthday model =
-    ( { model
-        | selectedDate = Just birthday
-        , selectedHoroscopeId = horoscopeIdForDate (Just birthday)
-        , ascentMaster = AM.for_birthday birthday
-        , datePickerData = DatePicker.initFromDate "my-datepicker-id" birthday
-        , birthdayInput = Date.toIsoString birthday
-        , birthdayError = False
-        , isDatePickerOpen = False
-      }
-    , Cmd.batch [ saveDoB birthday, Browser.Dom.focus "birthday-toggle" |> Task.attempt FocusFinished ]
-    )
+    let
+        selected =
+            { model
+                | selectedDate = Just birthday
+                , selectedHoroscopeId = horoscopeIdForDate (Just birthday)
+                , ascentMaster = AM.for_birthday birthday
+                , datePickerData = DatePicker.initFromDate "my-datepicker-id" birthday
+                , birthdayInput = LocalizedDate.input model.locale birthday
+                , birthdayError = False
+                , isDatePickerOpen = False
+                , isSignPickerOpen = False
+                , isManualSign = False
+            }
+    in
+    ( selected, Cmd.batch [ saveDoB birthday, rememberReading selected, focusReading selected.activeTab ] )
+
+
+focusReading : WidgetTab -> Cmd Msg
+focusReading area =
+    Browser.Dom.focus (readingId area) |> Task.attempt FocusFinished
+
+
+rememberReading : Model -> Cmd Msg
+rememberReading model =
+    Ports.storeReading
+        { tab =
+            case model.activeTab of
+                HoroscopeTab ->
+                    "horoscope"
+
+                AscentMasterTab ->
+                    "master"
+
+                BiorhythmTab ->
+                    "biorhythm"
+        , sign =
+            if model.isManualSign then
+                model.selectedHoroscopeId
+
+            else
+                Nothing
+        , birthday = Maybe.map Date.toIsoString model.selectedDate
+        }
 
 
 preferredHoroscopeId : Model -> Maybe Date -> Maybe HoroscopeId
 preferredHoroscopeId model date =
-    case model.selectedHoroscopeId of
-        Just sign ->
-            Just sign
+    if model.isManualSign then
+        model.selectedHoroscopeId
 
-        Nothing ->
-            horoscopeIdForDate date
+    else
+        horoscopeIdForDate date
 
 
 selectedDateOrToday : Model -> Maybe Date
@@ -374,12 +444,13 @@ horoscopeIndex horoscopes =
 
 view : Model -> Html Msg
 view model =
-    div [ class "meuastral-widget min-w-0" ]
+    div [ HA.classList [ ( "meuastral-widget min-w-0", True ), ( "meuastral-widget--reading", model.selectedDate /= Nothing || model.selectedHoroscopeId /= Nothing ) ] ]
         [ dobControl model
-        , tabNavigation model
-        , widgetTabContent model
+        , if model.selectedDate /= Nothing || model.selectedHoroscopeId /= Nothing || model.isSignPickerOpen then
+            readingSections model
 
-        -- , comments model -- ninho de spam :(
+          else
+            H.text ""
         ]
 
 
@@ -392,10 +463,18 @@ dobControl model =
     let
         localizedCopy =
             Locale.copy model.locale
+
+        signEntry =
+            if model.selectedDate == Nothing && not model.isSignPickerOpen && model.selectedHoroscopeId == Nothing then
+                H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick ChooseSign ] [ H.text localizedCopy.chooseSignLabel ]
+
+            else
+                H.text ""
     in
     H.section [ class "meuastral-date-control min-w-0" ]
         [ H.button
             [ class "meuastral-date-toggle"
+            , HA.hidden (model.selectedDate == Nothing && model.isDatePickerOpen)
             , HA.id "birthday-toggle"
             , HA.type_ "button"
             , HA.attribute "aria-expanded" (boolAttribute model.isDatePickerOpen)
@@ -435,6 +514,7 @@ dobControl model =
             (if model.isDatePickerOpen then
                 [ H.form
                     [ class "meuastral-date-form"
+                    , HA.novalidate True
                     , HE.onSubmit ApplyBirthday
                     , HE.on "keydown"
                         (Decode.field "key" Decode.string
@@ -451,16 +531,17 @@ dobControl model =
                     [ H.label [ HA.for "birthday-input" ] [ H.text localizedCopy.birthdayInputLabel ]
                     , H.input
                         [ HA.id "birthday-input"
-                        , HA.type_ "date"
+                        , HA.type_ "text"
+                        , HA.placeholder localizedCopy.birthdayInputFormat
+                        , HA.attribute "autocomplete" "bday"
                         , HA.required True
-                        , HA.max (Maybe.map Date.toIsoString model.today |> Maybe.withDefault "")
                         , HA.value model.birthdayInput
                         , HE.onInput EditBirthday
                         , HA.attribute "aria-describedby" "birthday-hint"
                         , HA.attribute "aria-invalid" (boolAttribute model.birthdayError)
                         ]
                         []
-                    , H.p [ HA.id "birthday-hint" ]
+                    , H.p [ HA.id "birthday-hint", HA.attribute "aria-live" "polite" ]
                         [ H.text
                             (if model.birthdayError then
                                 localizedCopy.invalidBirthday
@@ -470,72 +551,81 @@ dobControl model =
                             )
                         ]
                     , div [ class "meuastral-date-form__actions" ]
-                        [ H.button [ HA.type_ "submit", class "meuastral-action" ] [ H.text localizedCopy.applyBirthdayLabel ]
-                        , H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick CloseDatePicker ] [ H.text localizedCopy.cancelLabel ]
+                        [ H.button [ HA.type_ "submit", class "meuastral-action" ]
+                            [ H.text
+                                (if model.selectedDate == Nothing then
+                                    localizedCopy.applyBirthdayLabel
+
+                                 else
+                                    localizedCopy.updateReadingLabel
+                                )
+                            ]
+                        , if model.selectedDate /= Nothing || model.selectedHoroscopeId /= Nothing then
+                            H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick CloseDatePicker ] [ H.text localizedCopy.cancelLabel ]
+
+                          else
+                            H.text ""
                         ]
                     ]
+                , signEntry
                 , H.details [ class "meuastral-calendar" ]
                     [ H.summary [] [ H.text localizedCopy.calendarLabel ]
                     , H.p [ class "meuastral-calendar-hint" ] [ H.text localizedCopy.calendarHint ]
                     , div [ class "meuastral-date-picker" ]
-                        [ DatePicker.view model.datePickerData (pickerProps model.locale model.today) |> H.map DatePickerMsg ]
+                        [ BirthdayCalendar.view model.locale model.today model.selectedDate model.datePickerData |> H.map DatePickerMsg ]
                     ]
                 ]
 
              else
                 []
             )
+        , if model.isDatePickerOpen then
+            H.text ""
+
+          else
+            signEntry
         ]
 
 
-tabNavigation : Model -> Html Msg
-tabNavigation model =
+readingSections : Model -> Html Msg
+readingSections model =
     let
-        localizedCopy =
+        copy =
             Locale.copy model.locale
+
+        sections =
+            [ ( HoroscopeTab, copy.horoscopeTitle, horoscopePanel model )
+            , ( AscentMasterTab, copy.ascentMasterTitle, ascentMasterPanel model )
+            , ( BiorhythmTab, copy.biorhythmTitle, biorhythmPanel model )
+            ]
+
+        section ( area, title, content ) =
+            H.section
+                [ class "meuastral-reading-section"
+                , HA.attribute "aria-labelledby" (readingId area)
+                ]
+                [ H.h2 [ HA.id (readingId area), HA.tabindex -1 ] [ H.text title ]
+                , content
+                ]
     in
-    H.div
-        [ class "meuastral-tabs"
-        , HA.attribute "role" "group"
-        , HA.attribute "aria-label" localizedCopy.readingSectionsLabel
-        ]
-        [ tabButton model.activeTab HoroscopeTab localizedCopy.horoscopeTitle
-        , tabButton model.activeTab AscentMasterTab localizedCopy.masterTabLabel
-        , tabButton model.activeTab BiorhythmTab localizedCopy.biorhythmTitle
-        ]
+    div [ class "meuastral-reading", HA.id "reading-panel" ]
+        (List.filter (\( area, _, _ ) -> area == model.activeTab) sections
+            ++ List.filter (\( area, _, _ ) -> area /= model.activeTab) sections
+            |> List.map section
+        )
 
 
-tabButton : WidgetTab -> WidgetTab -> String -> Html Msg
-tabButton activeTab tab label =
-    H.button
-        [ class
-            (if activeTab == tab then
-                "meuastral-tab meuastral-tab--active"
+readingId : WidgetTab -> String
+readingId area =
+    case area of
+        HoroscopeTab ->
+            "reading-horoscope"
 
-             else
-                "meuastral-tab"
-            )
-        , HA.type_ "button"
-        , HA.attribute "aria-pressed" (boolAttribute (activeTab == tab))
-        , HE.onClick (SelectWidgetTab tab)
-        ]
-        [ H.text label ]
+        AscentMasterTab ->
+            "reading-master"
 
-
-widgetTabContent : Model -> Html Msg
-widgetTabContent model =
-    H.section
-        [ class "meuastral-tab-panel min-w-0" ]
-        [ case model.activeTab of
-            HoroscopeTab ->
-                horoscopePanel model
-
-            AscentMasterTab ->
-                ascentMasterPanel model
-
-            BiorhythmTab ->
-                biorhythmPanel model
-        ]
+        BiorhythmTab ->
+            "reading-biorhythm"
 
 
 daysSince : Model -> Html Msg
@@ -568,8 +658,19 @@ horoscopePanel model =
     div [ class "meuastral-horoscope" ]
         [ H.p [ class "meuastral-reading-date" ]
             [ H.text (localizedCopy.readingDateLabel ++ " " ++ (Maybe.map (LocalizedDate.numeric model.locale) model.today |> Maybe.withDefault "…")) ]
-        , if model.horoscopeStatus == HoroscopeReady then
-            H.p [ class "meuastral-sign-hint" ] [ H.text localizedCopy.chooseSignLabel ]
+        , if model.selectedHoroscopeId /= Nothing && not model.isSignPickerOpen then
+            div [ class "meuastral-sign-summary" ]
+                [ H.p []
+                    [ H.text
+                        (if model.isManualSign then
+                            localizedCopy.manualSignLabel
+
+                         else
+                            localizedCopy.birthdaySignLabel
+                        )
+                    ]
+                , H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick ChooseSign ] [ H.text localizedCopy.changeSignLabel ]
+                ]
 
           else
             H.text ""
@@ -582,10 +683,15 @@ horoscopePanel model =
 
           else
             H.text ""
-        , HoroscopeView.content SelectHoroscopeId
-            (horoscopeStatusMessage localizedCopy model.horoscopeStatus)
-            (selectedHoroscope model)
-            model.horoscopes
+        , if model.selectedHoroscopeId == Nothing && not model.isSignPickerOpen then
+            H.text ""
+
+          else
+            HoroscopeView.content SelectHoroscopeId
+                (horoscopeStatusMessage localizedCopy model.horoscopeStatus)
+                model.isSignPickerOpen
+                (selectedHoroscope model)
+                model.horoscopes
         , if model.horoscopeStatus == HoroscopeUnavailable || model.horoscopeStatus == RetryingHoroscope then
             H.button [ HA.type_ "button", class "meuastral-action", HE.onClick RetryHoroscope, HA.disabled (model.horoscopeStatus == RetryingHoroscope) ] [ H.text localizedCopy.retryLabel ]
 
@@ -597,7 +703,7 @@ horoscopePanel model =
 ascentMasterPanel : Model -> Html Msg
 ascentMasterPanel model =
     if model.selectedDate == Nothing then
-        birthdayPrompt model
+        birthdayPrompt AscentMasterTab model
 
     else
         AscentMasterView.content model.locale model.ascentMaster
@@ -606,17 +712,29 @@ ascentMasterPanel model =
 biorhythmPanel : Model -> Html Msg
 biorhythmPanel model =
     if model.selectedDate == Nothing then
-        birthdayPrompt model
+        birthdayPrompt BiorhythmTab model
 
     else
         BiorhythmView.content model.locale (ageInDays model)
 
 
-birthdayPrompt : Model -> Html Msg
-birthdayPrompt model =
+birthdayPrompt : WidgetTab -> Model -> Html Msg
+birthdayPrompt area model =
     div [ class "meuastral-empty" ]
         [ H.p [] [ H.text (Locale.copy model.locale).birthdayRequired ]
-        , H.button [ HA.type_ "button", class "meuastral-action", HE.onClick ToggleDatePicker ] [ H.text (Locale.copy model.locale).chooseBirthdayLabel ]
+        , if model.isDatePickerOpen then
+            H.text ""
+
+          else
+            H.button [ HA.type_ "button", class "meuastral-action", HE.onClick (SelectWidgetTab area) ]
+                [ H.text
+                    (if area == AscentMasterTab then
+                        (Locale.copy model.locale).masterBirthdayLabel
+
+                     else
+                        (Locale.copy model.locale).cycleBirthdayLabel
+                    )
+                ]
         ]
 
 

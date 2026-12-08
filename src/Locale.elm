@@ -8,14 +8,28 @@ type Locale
 
 type alias Copy =
     { birthdayTitle : String
+    , updateReadingLabel : String
+    , changeSignLabel : String
+    , manualSignLabel : String
+    , birthdaySignLabel : String
+    , masterBirthdayLabel : String
+    , cycleBirthdayLabel : String
+    , cycleScaleHint : String
+    , cycleBelow : String
+    , cycleAbove : String
+    , cycleMiddle : String
     , changeBirthdayLabel : String
     , rayLabel : String
-    , masterTabLabel : String
     , chooseDateAction : String
     , calendarLabel : String
     , cycleChartHint : String
     , chooseBirthdayLabel : String
     , birthdayHint : String
+    , birthdayInputFormat : String
+    , monthLabel : String
+    , yearLabel : String
+    , previousMonthLabel : String
+    , nextMonthLabel : String
     , birthdayInputLabel : String
     , applyBirthdayLabel : String
     , cancelLabel : String
@@ -31,7 +45,6 @@ type alias Copy =
     , horoscopeTitle : String
     , horoscopeLoading : String
     , horoscopeUnavailable : String
-    , readingSectionsLabel : String
     , ascentMasterTitle : String
     , archangelPrefix : String
     , biorhythmTitle : String
@@ -71,22 +84,36 @@ copy : Locale -> Copy
 copy locale =
     case locale of
         PtBR ->
-            { birthdayTitle = "Data do meu aniversário"
-            , changeBirthdayLabel = "Alterar data"
+            { birthdayTitle = "Data de nascimento"
+            , updateReadingLabel = "Atualizar leitura"
+            , changeSignLabel = "Trocar signo"
+            , manualSignLabel = "Signo escolhido por você"
+            , birthdaySignLabel = "Signo da data de nascimento"
+            , masterBirthdayLabel = "Informar nascimento para ver meu mestre"
+            , cycleBirthdayLabel = "Informar nascimento para calcular biorritmo"
+            , cycleScaleHint = "A escala simbólica vai de −100% a +100%. Zero é o ponto médio do ciclo."
+            , cycleBelow = "Abaixo do ponto médio hoje."
+            , cycleAbove = "Acima do ponto médio hoje."
+            , cycleMiddle = "No ponto médio hoje."
+            , changeBirthdayLabel = "Alterar data de nascimento"
             , rayLabel = "Raio"
-            , masterTabLabel = "Mestre"
             , chooseDateAction = "Escolher data"
             , calendarLabel = "Escolher no calendário"
             , cycleChartHint = "As curvas mostram os últimos 30 dias; os valores são de hoje."
             , chooseBirthdayLabel = "Escolha sua data"
             , birthdayHint = "Sua data fica apenas neste dispositivo."
+            , birthdayInputFormat = "dd/mm/aaaa"
+            , monthLabel = "Mês"
+            , yearLabel = "Ano"
+            , previousMonthLabel = "Mês anterior"
+            , nextMonthLabel = "Próximo mês"
             , birthdayInputLabel = "Data de nascimento"
-            , applyBirthdayLabel = "Usar esta data"
-            , cancelLabel = "Fechar"
-            , invalidBirthday = "Escolha uma data válida até hoje."
-            , calendarHint = "Ou use o calendário abaixo. Toque no ano para mudar mais rápido."
+            , applyBirthdayLabel = "Ver minha leitura"
+            , cancelLabel = "Cancelar"
+            , invalidBirthday = "Use dd/mm/aaaa com uma data válida até hoje."
+            , calendarHint = "Escolha o mês e o ano, depois selecione o dia."
             , retryLabel = "Tentar novamente"
-            , chooseSignLabel = "Escolha seu signo"
+            , chooseSignLabel = "Escolher meu signo"
             , readingDateLabel = "Leitura de"
             , birthdayRequired = "Escolha sua data de nascimento para descobrir esta leitura."
             , bornOnPrefix = "As pessoas nascidas em "
@@ -95,7 +122,6 @@ copy locale =
             , horoscopeTitle = "Horóscopo"
             , horoscopeLoading = "Carregando horóscopo diário..."
             , horoscopeUnavailable = "O horóscopo diário não está disponível agora. Tente novamente em instantes."
-            , readingSectionsLabel = "Seções da consulta do MeuAstral"
             , ascentMasterTitle = "Mestre ascensionado"
             , archangelPrefix = "Arcanjo "
             , biorhythmTitle = "Biorritmo"
@@ -108,22 +134,36 @@ copy locale =
             }
 
         EnUS ->
-            { birthdayTitle = "My Birthday"
-            , changeBirthdayLabel = "Change date"
+            { birthdayTitle = "Birth date"
+            , updateReadingLabel = "Update reading"
+            , changeSignLabel = "Change sign"
+            , manualSignLabel = "Sign chosen by you"
+            , birthdaySignLabel = "Sign from your birth date"
+            , masterBirthdayLabel = "Enter birth date to find my master"
+            , cycleBirthdayLabel = "Enter birth date to calculate biorhythm"
+            , cycleScaleHint = "The symbolic scale runs from −100% to +100%. Zero is the midpoint of the cycle."
+            , cycleBelow = "Below the midpoint today."
+            , cycleAbove = "Above the midpoint today."
+            , cycleMiddle = "At the midpoint today."
+            , changeBirthdayLabel = "Change birth date"
             , rayLabel = "Ray"
-            , masterTabLabel = "Master"
             , chooseDateAction = "Choose date"
             , calendarLabel = "Choose on the calendar"
             , cycleChartHint = "Curves show the last 30 days; values are for today."
             , chooseBirthdayLabel = "Choose your birth date"
             , birthdayHint = "Your date stays on this device."
+            , birthdayInputFormat = "mm/dd/yyyy"
+            , monthLabel = "Month"
+            , yearLabel = "Year"
+            , previousMonthLabel = "Previous month"
+            , nextMonthLabel = "Next month"
             , birthdayInputLabel = "Birth date"
-            , applyBirthdayLabel = "Use this date"
-            , cancelLabel = "Close"
-            , invalidBirthday = "Choose a valid date on or before today."
-            , calendarHint = "Or use the calendar below. Select the year to change it faster."
+            , applyBirthdayLabel = "View my reading"
+            , cancelLabel = "Cancel"
+            , invalidBirthday = "Use mm/dd/yyyy with a valid date on or before today."
+            , calendarHint = "Choose the month and year, then select the day."
             , retryLabel = "Try again"
-            , chooseSignLabel = "Choose your sign"
+            , chooseSignLabel = "Choose my sign"
             , readingDateLabel = "Reading for"
             , birthdayRequired = "Choose your birth date to discover this reading."
             , bornOnPrefix = "People born on "
@@ -132,7 +172,6 @@ copy locale =
             , horoscopeTitle = "Horoscope"
             , horoscopeLoading = "Loading daily horoscope..."
             , horoscopeUnavailable = "The daily horoscope is unavailable right now. Please try again shortly."
-            , readingSectionsLabel = "MeuAstral reading sections"
             , ascentMasterTitle = "Ascended Master"
             , archangelPrefix = "Archangel "
             , biorhythmTitle = "Biorhythm"

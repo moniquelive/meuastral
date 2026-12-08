@@ -8,10 +8,6 @@
 {{- if eq $initialTab "master" }}{{ $loadingTitle = $page.Site.Language.Params.ascendedMastersLabel }}{{ end -}}
 {{- $loadingText := cond $isEnglish "Preparing your interactive reading…" "Preparando sua consulta interativa…" -}}
 <div class="app-stage__shell interactive-widget-shell">
-  <div class="app-stage__status">
-    <span><i aria-hidden="true"></i> {{ cond $isEnglish "Interactive experience" "Experiência interativa" }}</span>
-    <span>MeuAstral</span>
-  </div>
   <noscript>
     <p class="meuastral-fallback-note">{{ cond $isEnglish "Enable JavaScript to use the interactive reading. You can still read the" "Ative o JavaScript para usar a consulta interativa. Você ainda pode ler o" }} <a href="{{ cond $isEnglish "/en/horoscope/" "/horoscopo/" }}">{{ cond $isEnglish "daily horoscope" "horóscopo diário" }}</a>.</p>
   </noscript>
@@ -26,12 +22,7 @@
             <span class="meuastral-date-toggle__action">{{ $changeDate }}</span>
           </button>
         </section>
-        <div class="meuastral-tabs" role="group" aria-label="{{ $page.Site.Language.Params.navLabel }}">
-          <button class="meuastral-tab{{ if eq $initialTab "horoscope" }} meuastral-tab--active{{ end }}" type="button" disabled aria-pressed="{{ if eq $initialTab "horoscope" }}true{{ else }}false{{ end }}">{{ $page.Site.Language.Params.horoscopeLabel }}</button>
-          <button class="meuastral-tab{{ if eq $initialTab "master" }} meuastral-tab--active{{ end }}" type="button" disabled aria-pressed="{{ if eq $initialTab "master" }}true{{ else }}false{{ end }}">{{ cond $isEnglish "Master" "Mestre" }}</button>
-          <button class="meuastral-tab{{ if eq $initialTab "biorhythm" }} meuastral-tab--active{{ end }}" type="button" disabled aria-pressed="{{ if eq $initialTab "biorhythm" }}true{{ else }}false{{ end }}">{{ $page.Site.Language.Params.biorhythmLabel }}</button>
-        </div>
-        <section class="meuastral-tab-panel min-w-0">
+        <section class="meuastral-reading-section min-w-0">
           <div class="card w-full max-w-96 bg-base-100 shadow-xl">
             <article class="card-body">
               <h2 class="card-title">{{ $loadingTitle }}</h2>

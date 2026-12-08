@@ -1,4 +1,4 @@
-module LocalizedDate exposing (numeric)
+module LocalizedDate exposing (fromInput, input, numeric)
 
 import Date exposing (Date)
 import Locale exposing (Locale)
@@ -32,3 +32,47 @@ monthDayYear date =
     ]
         |> List.map String.fromInt
         |> String.join "/"
+
+
+input : Locale -> Date -> String
+input locale date =
+    numeric locale date
+        |> String.split "/"
+        |> List.indexedMap
+            (\index part ->
+                String.padLeft
+                    (if index == 2 then
+                        4
+
+                     else
+                        2
+                    )
+                    '0'
+                    part
+            )
+        |> String.join "/"
+
+
+fromInput : Locale -> String -> Result String Date
+fromInput locale value =
+    case String.split "/" (String.trim value) of
+        [ first, second, year ] ->
+            let
+                ( day, month ) =
+                    if Locale.toQueryParam locale == "en-US" then
+                        ( second, first )
+
+                    else
+                        ( first, second )
+
+                validPart part =
+                    not (String.isEmpty part) && String.all Char.isDigit part
+            in
+            if List.all validPart [ first, second, year ] && String.length year == 4 && String.length first <= 2 && String.length second <= 2 then
+                Date.fromIsoString (year ++ "-" ++ String.padLeft 2 '0' month ++ "-" ++ String.padLeft 2 '0' day)
+
+            else
+                Err "Invalid date"
+
+        _ ->
+            Err "Invalid date"

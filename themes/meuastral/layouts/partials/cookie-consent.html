@@ -4,7 +4,7 @@
 {{- $accept := cond $isEnglish "Accept optional" "Aceitar opcionais" -}}
 {{- $reject := cond $isEnglish "Reject optional" "Recusar opcionais" -}}
 {{- $privacy := cond $isEnglish "Privacy policy" "Política de privacidade" -}}
-<div class="cookie-consent is-hidden" data-cookie-consent role="dialog" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
+<div class="cookie-consent is-hidden" data-cookie-consent role="region" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
   <div class="cookie-consent__content">
     <p class="cookie-consent__title" id="cookie-consent-title">{{ $title }}</p>
     <p class="cookie-consent__text" id="cookie-consent-description">{{ $text }}</p>
@@ -23,6 +23,8 @@
     const preferenceLinks = document.querySelectorAll('[data-cookie-preferences]');
     const actionButtons = document.querySelectorAll('[data-cookie-action]');
     let previouslyFocusedElement = null;
+    const placement = document.querySelector('[data-consent-placement]');
+    if (placement && banner) placement.append(banner);
 
     const consentFor = function (choice) {
       const granted = choice === 'accepted' ? 'granted' : 'denied';
@@ -78,8 +80,9 @@
     const hideBanner = function (restoreFocus) {
       if (!banner) return;
       banner.classList.add('is-hidden');
-      if (restoreFocus && previouslyFocusedElement) {
-        previouslyFocusedElement.focus();
+      if (restoreFocus) {
+        const returnTarget = previouslyFocusedElement || document.querySelector('#birthday-input, #reading-horoscope, #content');
+        returnTarget?.focus();
       }
       previouslyFocusedElement = null;
     };

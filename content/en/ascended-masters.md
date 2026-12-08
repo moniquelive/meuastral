@@ -32,4 +32,4 @@ You can accept what resonates, leave aside what does not, and return later with 
 
 Use it as a prompt for reflection together with the daily horoscope and biorhythm cycles. Notice what resonates, what does not, and what helps you make a more conscious choice.
 
-[Open the interactive reading](/en/#consulta-interativa)
+[Find my master](?reading=master#leitura)

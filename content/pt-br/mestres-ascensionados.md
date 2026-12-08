@@ -32,4 +32,4 @@ Você pode acolher o que fizer sentido, deixar de lado o que não fizer e voltar
 
 Use a leitura como ponto de reflexão junto com horóscopo diário e ciclos de biorritmo. Observe o que ressoa, o que não ressoa e o que ajuda você a fazer uma escolha mais consciente.
 
-[Abrir a consulta interativa](/#consulta-interativa)
+[Descobrir meu mestre](?reading=master#leitura)

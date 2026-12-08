@@ -130,7 +130,7 @@
   display: grid;
   gap: 0.25rem;
   grid-template-columns: minmax(0, 1fr) auto;
-  padding: 1rem 1.1rem;
+  padding: 0.85rem;
   text-align: left;
   transition: box-shadow 150ms ease, transform 150ms ease;
   width: 100%;
@@ -152,7 +152,7 @@
 
 .meuastral-date-toggle__value {
   font-family: var(--ma-font-display);
-  font-size: 1.35rem;
+  font-size: 1.15rem;
   font-weight: 600;
   grid-column: 1 / -1;
   grid-row: 2;
@@ -160,7 +160,7 @@
 
 .meuastral-date-toggle__meta {
   color: rgba(255, 255, 255, 0.68);
-  font-size: 0.78rem;
+  font-size: 0.8rem;
   grid-column: 1 / -1;
   grid-row: 3;
   line-height: 1.45;
@@ -173,11 +173,11 @@
   border-radius: 999px;
   font-size: 0.72rem;
   font-weight: 850;
-  grid-column: 2;
-  grid-row: 1;
-  justify-self: end;
+  grid-column: 1 / -1;
+  grid-row: 4;
+  justify-self: start;
   padding: 0.35rem 0.6rem;
-  white-space: nowrap;
+  white-space: normal;
 }
 
 .meuastral-date-picker {
@@ -186,49 +186,11 @@
   overflow: hidden;
 }
 
-.meuastral-tabs {
-  background: var(--ma-cream);
-  border: 1px solid var(--ma-widget-border);
-  border-radius: 18px;
-  display: grid;
-  gap: 0.3rem;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  padding: 0.32rem;
-}
 
-.meuastral-tab {
-  background: transparent;
-  border: 0;
-  border-radius: 14px;
-  color: var(--ma-muted);
-  cursor: pointer;
-  font-size: 0.79rem;
-  font-weight: 850;
-  line-height: 1.15;
-  min-height: 48px;
-  padding: 0.48rem 0.45rem;
-  transition: background 150ms ease, color 150ms ease, box-shadow 150ms ease;
-}
 
-.meuastral-tab:hover,
-.meuastral-tab:focus-visible {
-  color: var(--ma-plum-700);
-}
 
-.meuastral-tab--active {
-  background: var(--ma-plum-900);
-  box-shadow: 0 8px 20px rgba(48, 26, 67, 0.18);
-  color: white;
-}
 
-.meuastral-tab--active:hover,
-.meuastral-tab--active:focus-visible {
-  color: white;
-}
 
-.meuastral-tab-panel {
-  min-width: 0;
-}
 
 .meuastral-widget .card {
   background: var(--ma-paper);
@@ -462,11 +424,7 @@
 }
 
 @media (max-width: 480px) {
-  .meuastral-tab {
-    font-size: 0.72rem;
-    font-weight: 750;
-    padding-inline: 0.25rem;
-  }
+
 
   .meuastral-date-toggle {
     padding: 0.85rem;
@@ -556,4 +514,77 @@
 .meuastral-fallback-note a {
   color: var(--ma-plum-700);
   text-decoration: underline;
+}
+
+
+.meuastral-reading {
+  display: grid;
+  align-content: start;
+  gap: 1rem;
+  min-width: 0;
+}
+
+.meuastral-sign-summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  font-size: 0.85rem;
+}
+
+.meuastral-date-control > .meuastral-action {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+.meuastral-date-toggle[hidden] {
+  display: none;
+}
+
+.meuastral-date-form button[type="submit"] {
+  background: var(--ma-gold);
+  border-color: var(--ma-gold);
+  color: var(--ma-plum-950);
+}
+
+
+
+.meuastral-widget--reading {
+  max-width: none;
+}
+
+@media (min-width: 961px) {
+  .meuastral-widget--reading {
+    grid-template-columns: minmax(220px, 0.65fr) minmax(0, 1.6fr);
+    align-items: start;
+    gap: 1.5rem;
+  }
+}
+
+#meuastral-date-picker > .meuastral-action {
+  margin-top: 0.75rem;
+  width: 100%;
+}
+
+
+.meuastral-reading {
+  gap: 2rem;
+}
+
+.meuastral-reading-section + .meuastral-reading-section {
+  border-top: 1px solid var(--ma-widget-border);
+  padding-top: 2rem;
+}
+
+.meuastral-reading-section > h2 {
+  color: var(--ma-plum-900);
+  font-family: var(--ma-font-display);
+  font-size: clamp(1.8rem, 3vw, 2.4rem);
+  line-height: 1.15;
+  margin-bottom: 1rem;
+}
+
+.birthday-calendar :focus-visible {
+  outline: 3px solid var(--ma-plum-700);
+  outline-offset: 2px;
 }

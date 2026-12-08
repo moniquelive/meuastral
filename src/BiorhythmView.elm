@@ -16,26 +16,51 @@ content locale ageInDays =
     in
     div []
         [ H.p [ class "meuastral-cycle-hint" ] [ H.text localizedCopy.cycleChartHint ]
+        , H.p [ class "meuastral-cycle-hint" ] [ H.text localizedCopy.cycleScaleHint ]
         , div [ class "meuastral-cycles" ]
-            [ bioCard 23 "var(--ma-cycle-physical)" localizedCopy.biorhythmPhysical localizedCopy.biorhythmPhysicalTooltip "🏃" ageInDays
-            , bioCard 28 "var(--ma-cycle-emotional)" localizedCopy.biorhythmEmotional localizedCopy.biorhythmEmotionalTooltip "♥" ageInDays
-            , bioCard 33 "var(--ma-cycle-intellectual)" localizedCopy.biorhythmIntellectual localizedCopy.biorhythmIntellectualTooltip "🧠" ageInDays
+            [ bioCard locale 23 "var(--ma-cycle-physical)" localizedCopy.biorhythmPhysical localizedCopy.biorhythmPhysicalTooltip "🏃" ageInDays
+            , bioCard locale 28 "var(--ma-cycle-emotional)" localizedCopy.biorhythmEmotional localizedCopy.biorhythmEmotionalTooltip "♥" ageInDays
+            , bioCard locale 33 "var(--ma-cycle-intellectual)" localizedCopy.biorhythmIntellectual localizedCopy.biorhythmIntellectualTooltip "🧠" ageInDays
             ]
         ]
 
 
-bioCard : Float -> String -> String -> String -> String -> Int -> Html msg
-bioCard period color label tooltip icon ageInDays =
+bioCard : Locale.Locale -> Float -> String -> String -> String -> String -> Int -> Html msg
+bioCard locale period color label tooltip icon ageInDays =
+    let
+        localizedCopy =
+            Locale.copy locale
+
+        value =
+            bioValue period ageInDays
+
+        localizedValue =
+            if Locale.toQueryParam locale == "pt-BR" then
+                String.replace "." "," value
+
+            else
+                value
+
+        position =
+            if value == "0" || value == "0.00" then
+                localizedCopy.cycleMiddle
+
+            else if String.startsWith "-" value then
+                localizedCopy.cycleBelow
+
+            else
+                localizedCopy.cycleAbove
+    in
     H.article [ class "card meuastral-cycle" ]
         [ div [ class "meuastral-cycle__heading" ]
             [ H.h3 []
                 [ H.span [ class "biorhythm-icon", HA.style "color" color, HA.attribute "aria-hidden" "true" ] [ H.text icon ]
                 , H.text (" " ++ label)
                 ]
-            , H.strong [ class "meuastral-cycle__value" ] [ H.text (bioValue period ageInDays ++ "%") ]
+            , H.strong [ class "meuastral-cycle__value" ] [ H.text (localizedValue ++ "%") ]
             ]
         , bioChart period color ageInDays
-        , H.p [ class "meuastral-cycle__description" ] [ H.text tooltip ]
+        , H.p [ class "meuastral-cycle__description" ] [ H.text tooltip, H.br [] [], H.text position ]
         ]
 
 

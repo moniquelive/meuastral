@@ -6,18 +6,21 @@ import Html.Attributes as HA exposing (class)
 import Html.Events as HE
 
 
-content : (HoroscopeId -> msg) -> Maybe String -> Horoscope -> List Horoscope -> Html msg
-content onSelect statusMessage selectedHoroscope horoscopes =
-    div [ class "grid justify-items-center pt-3 box-content min-w-0 w-full" ]
+content : (HoroscopeId -> msg) -> Maybe String -> Bool -> Horoscope -> List Horoscope -> Html msg
+content onSelect statusMessage showSigns selectedHoroscope horoscopes =
+    div [ class "grid justify-items-center pt-3 box-content min-w-0 w-full", HA.id "sign-picker", HA.tabindex -1 ]
         (case statusMessage of
             Just message ->
                 [ statusCard message ]
 
             Nothing ->
-                [ div [ class "meuastral-signs" ]
-                    (horoscopeSymbols onSelect selectedHoroscope.id horoscopes)
-                , horoscopeCard selectedHoroscope
-                ]
+                if showSigns then
+                    [ div [ class "meuastral-signs" ]
+                        (horoscopeSymbols onSelect selectedHoroscope.id horoscopes)
+                    ]
+
+                else
+                    [ horoscopeCard selectedHoroscope ]
         )
 
 

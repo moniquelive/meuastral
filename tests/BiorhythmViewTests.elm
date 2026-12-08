@@ -38,4 +38,9 @@ all =
                         , text "Shows sensitivity, mood, and emotional balance."
                         , text "Shows mental clarity, focus, and reasoning."
                         ]
+        , test "Portuguese values use decimal commas and explain the scale" <|
+            \_ ->
+                BiorhythmView.content (Locale.fromString "pt-BR") 12625
+                    |> Query.fromHtml
+                    |> Query.has [ text "-51,96%", text "Abaixo do ponto médio hoje.", text "A escala simbólica vai de −100% a +100%." ]
         ]
