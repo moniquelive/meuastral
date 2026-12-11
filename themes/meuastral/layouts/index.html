@@ -1,5 +1,6 @@
 {{ define "main" }}
 {{- $isEnglish := eq .Site.Language.Lang "en" -}}
+{{- $description := cond $isEnglish "Explore your horoscope, master, and cycles by birth date. Or choose a sign for today's horoscope." "Veja seu horóscopo, seu mestre e seus ciclos pela data de nascimento. Ou escolha um signo para ler o horóscopo de hoje." -}}
 {{- $howTitle := cond $isEnglish "Three lenses, one moment" "Três perspectivas, um só momento" -}}
 {{- $contentTitle := cond $isEnglish "Explore at your own pace" "Explore no seu ritmo" -}}
 {{- $trustTitle := cond $isEnglish "Transparency and limits" "Transparência e limites" -}}
@@ -19,10 +20,14 @@
     <div class="app-stage__intro">
       <p class="content-eyebrow">{{ .Site.Language.Params.brandTagline }}</p>
       <h1 id="home-app-title">{{ cond $isEnglish "Your reading today" "Sua leitura de hoje" }}</h1>
-      <p>{{ cond $isEnglish "Explore your horoscope, master, and cycles by birth date. Or choose a sign for today's horoscope." "Veja seu horóscopo, seu mestre e seus ciclos pela data de nascimento. Ou escolha um signo para ler o horóscopo de hoje." }}</p>
+      <p class="app-stage__description">{{ $description }}</p>
       <p class="app-stage__privacy">{{ cond $isEnglish "Free, with no account." "Grátis, sem cadastro." }}</p>
     </div>
     {{ partial "interactive-widget.html" (dict "page" . "initialTab" "horoscope") }}
+    <details class="app-stage__about">
+      <summary>{{ cond $isEnglish "About the readings" "Sobre as leituras" }}</summary>
+      <p>{{ $description }}</p>
+    </details>
   </section>
   <div data-consent-placement></div>
 

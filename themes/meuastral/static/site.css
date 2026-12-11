@@ -972,6 +972,61 @@ img {
   font-size: 0.85rem;
 }
 
+.app-stage__about {
+  display: none;
+}
+
+@media (max-width: 960px) {
+  .app-stage:has(.meuastral-choice) .app-stage__description {
+    display: none;
+  }
+
+  .app-stage:has(.meuastral-choice) .app-stage__about {
+    color: white;
+    display: block;
+    font-size: 0.92rem;
+    margin-inline: 0.5rem;
+  }
+
+  .app-stage__about summary {
+    cursor: pointer;
+    min-height: 44px;
+    padding-top: 0.5rem;
+  }
+
+  .app-stage__about summary:focus-visible {
+    outline-color: var(--ma-gold);
+  }
+}
+
+@media (max-width: 480px) {
+  .app-stage:has(.meuastral-choice) .app-stage__intro {
+    padding: 0.125rem 0.5rem 0;
+  }
+
+  .app-stage:has(.meuastral-choice) .content-eyebrow {
+    font-size: 0.72rem;
+    margin: 0 0 0.2rem;
+  }
+
+  .app-stage:has(.meuastral-choice) h1 {
+    font-size: clamp(1.55rem, 7.4vw, 2rem);
+    line-height: 1.1;
+    margin-bottom: 0.25rem;
+  }
+
+  .app-stage:has(.meuastral-choice) .app-stage__privacy {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    margin: 0;
+  }
+
+  .home-app-mount:has(.meuastral-choice) {
+    min-height: 0;
+    padding-bottom: 0.25rem;
+  }
+}
+
 .site-menu summary {
   cursor: pointer;
   min-height: 44px;

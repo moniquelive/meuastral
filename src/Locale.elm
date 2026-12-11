@@ -37,6 +37,13 @@ type alias Copy =
     , calendarHint : String
     , retryLabel : String
     , chooseSignLabel : String
+    , homeSignLabel : String
+    , homeSignHint : String
+    , alternative : String
+    , fullReadingTitle : String
+    , fullReadingIncludes : String
+    , fullReadingAction : String
+    , birthdayExample : String
     , readingDateLabel : String
     , birthdayRequired : String
     , bornOnPrefix : String
@@ -114,6 +121,13 @@ copy locale =
             , calendarHint = "Escolha o mês e o ano, depois selecione o dia."
             , retryLabel = "Tentar novamente"
             , chooseSignLabel = "Escolher meu signo"
+            , homeSignLabel = "Escolher signo"
+            , homeSignHint = "Horóscopo · Sem data"
+            , alternative = "ou"
+            , fullReadingTitle = "Leitura completa"
+            , fullReadingIncludes = "Horóscopo, mestre e biorritmo"
+            , fullReadingAction = "Ver leitura completa"
+            , birthdayExample = "Ex. 25/12/1990"
             , readingDateLabel = "Leitura de"
             , birthdayRequired = "Escolha sua data de nascimento para descobrir esta leitura."
             , bornOnPrefix = "As pessoas nascidas em "
@@ -164,6 +178,13 @@ copy locale =
             , calendarHint = "Choose the month and year, then select the day."
             , retryLabel = "Try again"
             , chooseSignLabel = "Choose my sign"
+            , homeSignLabel = "Choose a sign"
+            , homeSignHint = "Horoscope · No birth date"
+            , alternative = "or"
+            , fullReadingTitle = "Full reading"
+            , fullReadingIncludes = "Horoscope, master and biorhythm"
+            , fullReadingAction = "View full reading"
+            , birthdayExample = "e.g. 12/25/1990"
             , readingDateLabel = "Reading for"
             , birthdayRequired = "Choose your birth date to discover this reading."
             , bornOnPrefix = "People born on "

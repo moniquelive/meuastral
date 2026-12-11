@@ -34,7 +34,8 @@ import Time exposing (Month(..), Weekday(..))
 
 
 type alias Model =
-    { today : Maybe Date
+    { isHome : Bool
+    , today : Maybe Date
     , datePickerData : DatePicker.Model
     , selectedDate : Maybe Date
     , horoscopes : List Horoscope
@@ -78,7 +79,8 @@ widgetTabFromString value =
 
 
 type alias Flags =
-    { initialTab : String
+    { isHome : Bool
+    , initialTab : String
     , userBirthday : Maybe String
     , initialSign : Maybe String
     , locale : String
@@ -120,7 +122,8 @@ init flags =
                 ( datePickerData, datePickerInitCmd ) =
                     DatePicker.init "my-datepicker-id"
             in
-            ( { today = Nothing
+            ( { isHome = flags.isHome
+              , today = Nothing
               , datePickerData = datePickerData
               , selectedDate = Nothing
               , horoscopes = []
@@ -144,7 +147,8 @@ init flags =
                 datePickerData =
                     DatePicker.initFromDate "my-datepicker-id" userDoB
             in
-            ( { today = Nothing
+            ( { isHome = flags.isHome
+              , today = Nothing
               , datePickerData = datePickerData
               , selectedDate = Just userDoB
               , horoscopes = []
@@ -308,9 +312,23 @@ update msg model =
                 update CloseDatePicker model
 
             else
-                ( { model | isDatePickerOpen = True, isSignPickerOpen = False, birthdayInput = Maybe.map (LocalizedDate.input model.locale) model.selectedDate |> Maybe.withDefault "", birthdayError = False }
-                , Browser.Dom.focus "birthday-input" |> Task.attempt FocusFinished
-                )
+                let
+                    editing =
+                        { model | isDatePickerOpen = True, isSignPickerOpen = False, birthdayError = False }
+                in
+                case model.selectedDate of
+                    Just birthday ->
+                        ( { editing
+                            | birthdayInput = LocalizedDate.input model.locale birthday
+                            , datePickerData = DatePicker.initFromDate "my-datepicker-id" birthday
+                          }
+                        , Browser.Dom.focus "birthday-calendar-panel" |> Task.attempt FocusFinished
+                        )
+
+                    Nothing ->
+                        ( { editing | birthdayInput = "" }
+                        , Browser.Dom.focus "birthday-input" |> Task.attempt FocusFinished
+                        )
 
         EditBirthday value ->
             ( { model | birthdayInput = value, birthdayError = False }, Cmd.none )
@@ -458,14 +476,74 @@ view model =
 ---- VIEW Helpers ----
 
 
+homeChoice : Locale.Copy -> Html Msg
+homeChoice copy =
+    div [ class "meuastral-choice" ]
+        [ H.button [ HA.type_ "button", class "meuastral-choice__sign", HE.onClick ChooseSign ]
+            [ H.strong [] [ H.text copy.homeSignLabel ]
+            , H.span [] [ H.text copy.homeSignHint ]
+            ]
+        , div [ class "meuastral-choice__divider" ] [ H.text copy.alternative ]
+        , H.h2 [] [ H.text copy.fullReadingTitle ]
+        , H.p [] [ H.text copy.fullReadingIncludes ]
+        ]
+
+
 dobControl : Model -> Html Msg
 dobControl model =
     let
         localizedCopy =
             Locale.copy model.locale
 
+        canChooseSign =
+            model.selectedDate == Nothing && not model.isSignPickerOpen && model.selectedHoroscopeId == Nothing
+
+        showHomeChoice =
+            model.isHome && canChooseSign && model.activeTab == HoroscopeTab
+
+        inputLabel =
+            if showHomeChoice then
+                localizedCopy.birthdayInputLabel ++ " (" ++ localizedCopy.birthdayInputFormat ++ ")"
+
+            else
+                localizedCopy.birthdayInputLabel
+
+        placeholder =
+            if showHomeChoice then
+                localizedCopy.birthdayExample
+
+            else
+                localizedCopy.birthdayInputFormat
+
+        submitLabel =
+            if showHomeChoice then
+                localizedCopy.fullReadingAction
+
+            else if model.selectedDate == Nothing then
+                localizedCopy.applyBirthdayLabel
+
+            else
+                localizedCopy.updateReadingLabel
+
+        editingBirthday =
+            model.selectedDate /= Nothing
+
+        calendar expanded =
+            H.details
+                (if expanded then
+                    [ class "meuastral-calendar", HA.id "birthday-calendar-panel", HA.tabindex -1, HA.attribute "open" "" ]
+
+                 else
+                    [ class "meuastral-calendar" ]
+                )
+                [ H.summary [] [ H.text localizedCopy.calendarLabel ]
+                , H.p [ class "meuastral-calendar-hint" ] [ H.text localizedCopy.calendarHint ]
+                , div [ class "meuastral-date-picker" ]
+                    [ BirthdayCalendar.view model.locale model.today model.selectedDate model.datePickerData |> H.map DatePickerMsg ]
+                ]
+
         signEntry =
-            if model.selectedDate == Nothing && not model.isSignPickerOpen && model.selectedHoroscopeId == Nothing then
+            if canChooseSign && not showHomeChoice then
                 H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick ChooseSign ] [ H.text localizedCopy.chooseSignLabel ]
 
             else
@@ -510,29 +588,39 @@ dobControl model =
                 ]
             ]
         , div
-            [ HA.id "meuastral-date-picker", HA.hidden (not model.isDatePickerOpen) ]
+            [ HA.id "meuastral-date-picker"
+            , HA.hidden (not model.isDatePickerOpen)
+            , HE.on "keydown"
+                (Decode.field "key" Decode.string
+                    |> Decode.andThen
+                        (\key ->
+                            if key == "Escape" then
+                                Decode.succeed CloseDatePicker
+
+                            else
+                                Decode.fail "Not Escape"
+                        )
+                )
+            ]
             (if model.isDatePickerOpen then
-                [ H.form
+                [ if editingBirthday then
+                    calendar True
+
+                  else if showHomeChoice then
+                    homeChoice localizedCopy
+
+                  else
+                    H.text ""
+                , H.form
                     [ class "meuastral-date-form"
                     , HA.novalidate True
                     , HE.onSubmit ApplyBirthday
-                    , HE.on "keydown"
-                        (Decode.field "key" Decode.string
-                            |> Decode.andThen
-                                (\key ->
-                                    if key == "Escape" then
-                                        Decode.succeed CloseDatePicker
-
-                                    else
-                                        Decode.fail "Not Escape"
-                                )
-                        )
                     ]
-                    [ H.label [ HA.for "birthday-input" ] [ H.text localizedCopy.birthdayInputLabel ]
+                    [ H.label [ HA.for "birthday-input" ] [ H.text inputLabel ]
                     , H.input
                         [ HA.id "birthday-input"
                         , HA.type_ "text"
-                        , HA.placeholder localizedCopy.birthdayInputFormat
+                        , HA.placeholder placeholder
                         , HA.attribute "autocomplete" "bday"
                         , HA.required True
                         , HA.value model.birthdayInput
@@ -552,14 +640,7 @@ dobControl model =
                         ]
                     , div [ class "meuastral-date-form__actions" ]
                         [ H.button [ HA.type_ "submit", class "meuastral-action" ]
-                            [ H.text
-                                (if model.selectedDate == Nothing then
-                                    localizedCopy.applyBirthdayLabel
-
-                                 else
-                                    localizedCopy.updateReadingLabel
-                                )
-                            ]
+                            [ H.text submitLabel ]
                         , if model.selectedDate /= Nothing || model.selectedHoroscopeId /= Nothing then
                             H.button [ HA.type_ "button", class "meuastral-action meuastral-action--secondary", HE.onClick CloseDatePicker ] [ H.text localizedCopy.cancelLabel ]
 
@@ -568,12 +649,11 @@ dobControl model =
                         ]
                     ]
                 , signEntry
-                , H.details [ class "meuastral-calendar" ]
-                    [ H.summary [] [ H.text localizedCopy.calendarLabel ]
-                    , H.p [ class "meuastral-calendar-hint" ] [ H.text localizedCopy.calendarHint ]
-                    , div [ class "meuastral-date-picker" ]
-                        [ BirthdayCalendar.view model.locale model.today model.selectedDate model.datePickerData |> H.map DatePickerMsg ]
-                    ]
+                , if editingBirthday then
+                    H.text ""
+
+                  else
+                    calendar False
                 ]
 
              else

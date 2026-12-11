@@ -45,6 +45,7 @@ if (root && window.Elm?.Main) {
   const app = window.Elm.Main.init({
     node: root,
     flags: {
+      isHome: mount.closest('.home-hub') !== null,
       userBirthday,
       locale,
       initialTab: linkedSign ? 'horoscope' : (linkedTab || savedReading?.tab || mount.dataset.elmInitialTab || 'horoscope'),
