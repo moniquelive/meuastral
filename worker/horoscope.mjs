@@ -167,7 +167,10 @@ export async function fetchHoroscopePayload(locale, date = new Date()) {
   const provider = providerForLocale(normalizedLocale);
   const response =
     provider === "zodiac-timeline"
-      ? await fetch(ZODIAC_TIMELINE_URL, { signal: AbortSignal.timeout(15_000) })
+      ? await fetch(ZODIAC_TIMELINE_URL, {
+          headers: { "User-Agent": "MeuAstral/1.0 (+https://meuastral.com/)" },
+          signal: AbortSignal.timeout(15_000),
+        })
       : await fetch(TERRA_URL, { signal: AbortSignal.timeout(15_000) });
 
   if (!response.ok) {

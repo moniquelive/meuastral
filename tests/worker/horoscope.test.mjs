@@ -171,6 +171,10 @@ describe("Worker horoscope normalization", () => {
     try {
       const payload = await fetchHoroscopePayload("en-US", TODAY_DATE);
       assert.equal(new URL(calls[0].url).href, "https://zodiactimeline.com/feed.xml");
+      assert.equal(
+        new Headers(calls[0].options.headers).get("user-agent"),
+        "MeuAstral/1.0 (+https://meuastral.com/)",
+      );
       assert.ok(calls[0].options.signal);
       assert.equal(payload.signs_list.length, 12);
     } finally {
