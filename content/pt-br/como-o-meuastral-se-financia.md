@@ -3,7 +3,7 @@ title: "Como o MeuAstral se financia"
 translationKey: funding
 description: "Entenda como o MeuAstral se mantém com publicidade sem cobrar pelas consultas."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-18
 author: MeuAstral
 ---
 
@@ -17,7 +17,7 @@ A publicidade ajuda a pagar hospedagem, desenvolvimento, revisão de conteúdo e
 
 O site pode carregar scripts de publicidade apenas em páginas elegíveis para anúncios. Páginas como contato, política de privacidade e quem mantém o MeuAstral podem ser marcadas internamente com `ads: false` para não carregar o script de anúncios.
 
-O consentimento de cookies opcionais começa negado. Quando o visitante aceita, serviços de anúncios e medição podem usar cookies conforme suas próprias políticas. Quando recusa, a consulta interativa continua disponível.
+O aviso de cookies permite escolher se o MeuAstral pode medir a audiência. Mesmo se você recusar, as leituras continuam disponíveis e o Google AdSense pode exibir anúncios.
 
 ## Separação editorial
 

@@ -1,12 +1,6 @@
 <script>
   (function () {
-    try {
-      const raw = window.localStorage.getItem('meuastral.cookieConsent');
-      const parsed = raw ? JSON.parse(raw) : null;
-      if (!parsed || parsed.choice !== 'accepted') return;
-    } catch (error) {
-      return;
-    }
+    if (window['ga-disable-UA-31528282-1'] !== false) return;
 
     (function (i, s, o, g, r, a, m) {
       i["GoogleAnalyticsObject"] = r;

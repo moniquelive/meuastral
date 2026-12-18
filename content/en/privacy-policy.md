@@ -3,7 +3,7 @@ title: "Privacy policy"
 translationKey: privacy
 description: "How MeuAstral handles local storage, advertising, analytics, and privacy."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-18
 author: MeuAstral
 ads: false
 ---
@@ -18,9 +18,9 @@ Optional cookie preferences are saved in `meuastral.cookieConsent`. That record 
 
 ## Cookies, ads, and measurement
 
-By default, MeuAstral sets Google ad and measurement consent to denied. If you accept optional cookies, services such as Google AdSense and audience measurement may use cookies or identifiers according to their own policies.
+The cookie notice controls whether MeuAstral uses Google Analytics to measure site traffic. Analytics is off by default. If you decline or your browser sends a Global Privacy Control (GPC) signal, the site does not load Analytics. To change your choice, use “Cookie preferences” in the footer.
 
-You can change your choice through the “Cookie preferences” link in the page footer. Rejecting optional cookies does not block the main interactive reading, but it may limit personalized ads and audience statistics.
+Readings remain available either way. On pages with advertising, MeuAstral loads Google AdSense regardless of your analytics choice. Accepting analytics does not grant permission to personalize ads. Google may use cookies or local storage, including to detect fraud. Learn how Google uses data on [partner sites](https://policies.google.com/technologies/partner-sites?hl=en).
 
 ## What we do not do
 

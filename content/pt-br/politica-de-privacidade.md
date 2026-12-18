@@ -3,7 +3,7 @@ title: "Política de privacidade"
 translationKey: privacy
 description: "Como o MeuAstral trata dados, cookies, publicidade e armazenamento local."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-18
 author: MeuAstral
 ads: false
 ---
@@ -18,9 +18,9 @@ As preferências de cookies opcionais são salvas em `meuastral.cookieConsent`. 
 
 ## Cookies, anúncios e medição
 
-Por padrão, o MeuAstral define o consentimento de anúncios e medição do Google como negado. Se você aceitar cookies opcionais, serviços como Google AdSense e medição de audiência podem usar cookies ou identificadores conforme suas próprias políticas.
+O aviso de cookies controla a medição de audiência do MeuAstral com o Google Analytics. Por padrão, ela fica desativada. Se você recusar ou se o navegador enviar o sinal Global Privacy Control (GPC), o site não carrega o Analytics. Para mudar sua escolha, use “Gerenciar cookies” no rodapé.
 
-Você pode alterar sua escolha pelo link “Gerenciar cookies” no rodapé das páginas. Recusar cookies opcionais não bloqueia a consulta interativa principal, mas pode limitar anúncios personalizados e estatísticas de audiência.
+As leituras continuam disponíveis com qualquer escolha. Nas páginas com publicidade, o MeuAstral carrega o Google AdSense independentemente da sua decisão sobre a medição. Aceitar a medição não autoriza a personalização de anúncios. O Google pode usar cookies ou armazenamento local, inclusive para detectar fraudes. Saiba como o Google usa dados em [sites parceiros](https://policies.google.com/technologies/partner-sites?hl=pt-BR).
 
 ## O que não fazemos
 

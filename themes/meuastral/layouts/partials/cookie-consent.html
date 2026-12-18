@@ -1,8 +1,8 @@
 {{- $isEnglish := eq .Site.Language.Lang "en" -}}
-{{- $title := cond $isEnglish "Cookie preferences" "Preferências de cookies" -}}
-{{- $text := cond $isEnglish "We use essential local storage to run the interactive reading. With your permission, Google services may also use cookies for ads and audience measurement." "Usamos armazenamento local essencial para operar a consulta interativa. Com sua permissão, serviços do Google também podem usar cookies para anúncios e medição de audiência." -}}
-{{- $accept := cond $isEnglish "Accept optional" "Aceitar opcionais" -}}
-{{- $reject := cond $isEnglish "Reject optional" "Recusar opcionais" -}}
+{{- $title := cond $isEnglish "Analytics cookies" "Cookies de audiência" -}}
+{{- $text := cond $isEnglish "May MeuAstral use cookies to measure site traffic? Ads may appear either way." "O MeuAstral pode usar cookies para medir a audiência do site? Anúncios podem aparecer mesmo se você recusar." -}}
+{{- $accept := cond $isEnglish "Accept" "Aceitar" -}}
+{{- $reject := cond $isEnglish "Reject" "Recusar" -}}
 {{- $privacy := cond $isEnglish "Privacy policy" "Política de privacidade" -}}
 <div class="cookie-consent is-hidden" data-cookie-consent role="region" aria-live="polite" aria-labelledby="cookie-consent-title" aria-describedby="cookie-consent-description">
   <div class="cookie-consent__content">
@@ -21,26 +21,19 @@
     const storageKey = 'meuastral.cookieConsent';
     const banner = document.querySelector('[data-cookie-consent]');
     const preferenceLinks = document.querySelectorAll('[data-cookie-preferences]');
-    const actionButtons = document.querySelectorAll('[data-cookie-action]');
+    const accept = banner.querySelector('[data-cookie-action="accept"]');
+    const reject = banner.querySelector('[data-cookie-action="reject"]');
+    const gpc = navigator.globalPrivacyControl === true;
     let previouslyFocusedElement = null;
     const placement = document.querySelector('[data-consent-placement]');
     if (placement && banner) placement.append(banner);
 
-    const consentFor = function (choice) {
-      const granted = choice === 'accepted' ? 'granted' : 'denied';
-      return {
-        ad_storage: granted,
-        ad_user_data: granted,
-        ad_personalization: granted,
-        analytics_storage: granted,
-        functionality_storage: 'granted',
-        security_storage: 'granted'
-      };
-    };
-
-    const updateGoogleConsent = function (choice) {
-      if (!window.gtag) return;
-      window.gtag('consent', 'update', consentFor(choice));
+    const updateAnalytics = function (choice) {
+      const allowed = !gpc && choice === 'accepted';
+      window['ga-disable-UA-31528282-1'] = !allowed;
+      window.gtag?.('consent', 'update', {
+        analytics_storage: allowed ? 'granted' : 'denied'
+      });
     };
 
     const readChoice = function () {
@@ -48,7 +41,7 @@
         const raw = window.localStorage.getItem(storageKey);
         if (!raw) return '';
         const parsed = JSON.parse(raw);
-        return parsed && parsed.choice ? parsed.choice : '';
+        return ['accepted', 'rejected'].includes(parsed?.choice) ? parsed.choice : '';
       } catch (error) {
         return '';
       }
@@ -72,8 +65,7 @@
       }
       banner.classList.remove('is-hidden');
       if (moveFocus) {
-        const firstButton = banner.querySelector('[data-cookie-action]');
-        if (firstButton) firstButton.focus();
+        (gpc ? reject : accept).focus();
       }
     };
 
@@ -89,21 +81,26 @@
 
     const applyChoice = function (choice) {
       saveChoice(choice);
-      updateGoogleConsent(choice);
+      updateAnalytics(choice);
       hideBanner(true);
     };
 
     const storedChoice = readChoice();
-    if (storedChoice) {
-      updateGoogleConsent(storedChoice);
+    updateAnalytics(storedChoice);
+    if (gpc) {
+      document.getElementById('cookie-consent-description').textContent =
+        {{ cond $isEnglish "Your browser’s Global Privacy Control signal keeps analytics off. Ads may still appear." "O sinal Global Privacy Control do navegador mantém a medição de audiência desativada. Anúncios ainda podem aparecer." }};
+      accept.remove();
+      reject.textContent = {{ cond $isEnglish "Close" "Fechar" }};
+      reject.addEventListener('click', () => hideBanner(true));
     } else {
-      showBanner(false);
+      if (!storedChoice) showBanner(false);
+      accept.addEventListener('click', () => applyChoice('accepted'));
+      reject.addEventListener('click', () => applyChoice('rejected'));
     }
 
-    actionButtons.forEach(function (button) {
-      button.addEventListener('click', function () {
-        applyChoice(button.getAttribute('data-cookie-action') === 'accept' ? 'accepted' : 'rejected');
-      });
+    window.addEventListener('storage', function (event) {
+      if (event.key === storageKey || event.key === null) updateAnalytics(readChoice());
     });
 
     preferenceLinks.forEach(function (link) {
@@ -115,7 +112,7 @@
 
     if (banner) {
       banner.addEventListener('keydown', function (event) {
-        if (event.key === 'Escape' && readChoice()) {
+        if (event.key === 'Escape' && (gpc || readChoice())) {
           hideBanner(true);
         }
       });

@@ -3,7 +3,7 @@ title: "How MeuAstral is funded"
 translationKey: funding
 description: "How MeuAstral stays free through advertising while keeping readings available to visitors."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-18
 author: MeuAstral
 ---
 
@@ -17,7 +17,7 @@ Advertising helps cover hosting, development, content review, and technical main
 
 The site may load advertising scripts only on pages eligible for ads. Pages such as contact, privacy policy, and who maintains MeuAstral may be marked internally with `ads: false` so the ad script does not load.
 
-Optional cookie consent starts denied. When a visitor accepts, ad and measurement services may use cookies according to their own policies. When a visitor rejects, the interactive reading remains available.
+The cookie notice lets you choose whether MeuAstral can measure site traffic. If you decline, readings remain available and Google AdSense may still show ads.
 
 ## Editorial separation
 
