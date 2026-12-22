@@ -2,20 +2,19 @@
 {{- $updatedLabel := cond (eq .Site.Language.Lang "en") "Updated" "Atualizado" -}}
 <main class="content-page">
   <article class="content-card">
-    <p class="content-eyebrow">MeuAstral</p>
     <h1>{{ .Title }}</h1>
     {{ with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
-    <div class="prose content-prose">
-      {{ .Content }}
-    </div>
-    <div class="content-grid">
+    <div class="content-grid guide-grid">
       {{ range .Pages.ByWeight }}
       <article class="content-link-card">
         <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
         {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-        {{ if gt .Lastmod.Year 1 }}<p class="content-meta">{{ $updatedLabel }} {{ .Lastmod.Format "02/01/2006" }}</p>{{ end }}
+        {{ if gt .Lastmod.Year 1 }}<p class="content-meta">{{ $updatedLabel }} {{ .Lastmod.Format (cond (eq $.Site.Language.Lang "en") "Jan 2, 2006" "02/01/2006") }}</p>{{ end }}
       </article>
       {{ end }}
+    </div>
+    <div class="prose content-prose">
+      {{ .Content }}
     </div>
     {{ partial "ad-slot.html" (dict "page" . "placement" "contentEnd") }}
   </article>

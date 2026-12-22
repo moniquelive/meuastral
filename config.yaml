@@ -55,7 +55,7 @@ languages:
       editorialLabel: Política editorial
       methodologyLabel: Metodologia
       footerNote: Conteúdo gratuito de autoconhecimento, mantido com publicidade.
-      noscript: O MeuAstral funciona melhor com JavaScript ativado. Mesmo assim, você pode acessar as páginas institucionais e voltar depois para consultar horóscopo, biorritmo e mestres ascensionados.
+      noscript: Ative o JavaScript para usar a leitura interativa.
   en:
     locale: en-US
     label: English
@@ -84,4 +84,4 @@ languages:
       editorialLabel: Editorial policy
       methodologyLabel: Methodology
       footerNote: Free self-knowledge content supported by advertising.
-      noscript: MeuAstral works best with JavaScript enabled. You can still access the institutional pages and return later to check the horoscope, biorhythm, and ascended masters.
+      noscript: Enable JavaScript to use the interactive reading.

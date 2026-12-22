@@ -1,4 +1,4 @@
-module LocalizedDate exposing (fromInput, input, numeric)
+module LocalizedDate exposing (fromInput, input, numeric, withSeparators)
 
 import Date exposing (Date)
 import Locale exposing (Locale)
@@ -53,9 +53,18 @@ input locale date =
         |> String.join "/"
 
 
+withSeparators : String -> String
+withSeparators value =
+    if String.length value == 8 && String.all Char.isDigit value then
+        String.join "/" [ String.left 2 value, String.slice 2 4 value, String.right 4 value ]
+
+    else
+        value
+
+
 fromInput : Locale -> String -> Result String Date
 fromInput locale value =
-    case String.split "/" (String.trim value) of
+    case String.trim value |> withSeparators |> String.split "/" of
         [ first, second, year ] ->
             let
                 ( day, month ) =

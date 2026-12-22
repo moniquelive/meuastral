@@ -4,24 +4,25 @@
   {{- $zodiac = hugo.Data.zodiac.en -}}
 {{- end -}}
 {{- $signs := $zodiac.signs -}}
-{{- $eyebrow := cond (eq .Site.Language.Lang "en") "Daily horoscope" "Horóscopo diário" -}}
+{{- $isEnglish := eq .Site.Language.Lang "en" -}}
 <main class="content-page">
   <article class="content-card">
-    <p class="content-eyebrow">{{ $eyebrow }}</p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
-    <div class="prose content-prose">
-      {{ .Content }}
-    </div>
-    <div class="content-grid">
+    <h1>{{ cond $isEnglish "Today’s horoscope" "Horóscopo de hoje" }}</h1>
+    <p class="lead">{{ cond $isEnglish "Choose your sign. Dates are approximate." "Escolha seu signo. As datas são aproximadas." }}</p>
+    <ul class="sign-grid">
       {{ range .Pages.ByWeight }}
       {{ $sign := index $signs .Params.sign }}
-      <article class="content-link-card">
-        <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
-        {{ with $sign }}<p>{{ .summary }}</p>{{ end }}
-        {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-      </article>
+      <li>
+        <a href="{{ .RelPermalink }}">
+          <span class="ai {{ .Params.sign }}" aria-hidden="true"></span>
+          <strong>{{ $sign.name }}</strong>
+          <span>{{ $sign.dates }}</span>
+        </a>
+      </li>
       {{ end }}
+    </ul>
+    <div class="prose content-prose">
+      {{ .Content }}
     </div>
   </article>
 </main>

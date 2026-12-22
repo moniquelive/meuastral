@@ -1,58 +1,45 @@
 .ai {
+  display: inline-block;
+  font-family: "Apple Symbols", "Segoe UI Symbol", "Noto Sans Symbols", sans-serif;
+  font-size: 1.75rem;
   font-style: normal;
-  font-weight: bold;
-  font-size: 24px;
-  line-height: 24px;
-}
-.ai.aries,
-.ai.taurus,
-.ai.gemini,
-.ai.cancer,
-.ai.leo,
-.ai.virgo,
-.ai.libra,
-.ai.scorpio,
-.ai.sagittarius,
-.ai.capricorn,
-.ai.aquarius,
-.ai.pisces {
+  font-variant-emoji: text;
   font-weight: normal;
+  line-height: 1;
 }
 .ai.aries:before {
-  content: "\2648";
-  display: inline;
-  text-decoration: none;
+  content: "\2648\fe0e";
 }
 .ai.taurus:before {
-  content: "\2649";
+  content: "\2649\fe0e";
 }
 .ai.gemini:before {
-  content: "\264A";
+  content: "\264A\fe0e";
 }
 .ai.cancer:before {
-  content: "\264B";
+  content: "\264B\fe0e";
 }
 .ai.leo:before {
-  content: "\264C";
+  content: "\264C\fe0e";
 }
 .ai.virgo:before {
-  content: "\264D";
+  content: "\264D\fe0e";
 }
 .ai.libra:before {
-  content: "\264E";
+  content: "\264E\fe0e";
 }
 .ai.scorpio:before {
-  content: "\264F";
+  content: "\264F\fe0e";
 }
 .ai.sagittarius:before {
-  content: "\2650";
+  content: "\2650\fe0e";
 }
 .ai.capricorn:before {
-  content: "\2651";
+  content: "\2651\fe0e";
 }
 .ai.aquarius:before {
-  content: "\2652";
+  content: "\2652\fe0e";
 }
 .ai.pisces:before {
-  content: "\2653";
+  content: "\2653\fe0e";
 }

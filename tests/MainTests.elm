@@ -39,25 +39,34 @@ all =
                     |> step (EditBirthday "03/04/1992")
                     |> Main.view
                     |> Query.fromHtml
-                    |> Query.has [ text "Escolher signo", text "Horóscopo · Sem data", text "Data de nascimento (dd/mm/aaaa)", text "Ver leitura completa" ]
+                    |> Query.has [ text "Horóscopo por signo", text "Sem data de nascimento", text "Data de nascimento (dd/mm/aaaa)", text "Ver leitura completa", attribute (HA.attribute "inputmode" "numeric") ]
         , test "the English home offers a sign without a date" <|
             \_ ->
                 home "en"
                     |> Main.view
                     |> Query.fromHtml
                     |> Query.find [ tag "button", class "meuastral-choice__sign" ]
-                    |> Query.has [ text "Choose a sign", text "Horoscope · No birth date" ]
+                    |> Query.has [ text "Horoscope by sign", text "No birth date needed" ]
         , test "ambiguous home dates follow the visible locale" <|
             \_ ->
                 [ home "pt-BR", home "en" ]
                     |> List.map (step (EditBirthday "03/04/1992") >> step ApplyBirthday >> .selectedHoroscopeId)
                     |> Expect.equal [ Just "aries", Just "pisces" ]
-        , test "secondary pages keep the original controls even when opened on the horoscope" <|
+        , test "tool pages describe the requested action and keep the local date format visible" <|
+            \_ ->
+                initial
+                    |> Main.view
+                    |> Query.fromHtml
+                    |> Expect.all
+                        [ Query.has [ text "Calculate my biorhythm", text "Birth date (mm/dd/yyyy)" ]
+                        , Query.hasNot [ class "meuastral-choice" ]
+                        ]
+        , test "secondary pages opened on the horoscope also offer the choice of a sign" <|
             \_ ->
                 { initial | activeTab = HoroscopeTab }
                     |> Main.view
                     |> Query.fromHtml
-                    |> Query.has [ text "Choose my sign", text "View my reading" ]
+                    |> Query.has [ text "Horoscope by sign", text "View my reading" ]
         , test "the home choice stays out of the sign picker and existing readings" <|
             \_ ->
                 let
@@ -70,13 +79,42 @@ all =
                         , step ChooseSign >> step (SelectHoroscopeId "taurus") >> step ToggleDatePicker >> noChoice
                         , step (EditBirthday "03/04/1992") >> step ApplyBirthday >> step ToggleDatePicker >> noChoice
                         ]
-        , test "a sign-only reading asks for a birthday before calculating cycles" <|
+        , test "the sign picker has a way back and keeps an unfinished birthday" <|
             \_ ->
-                initial
+                home "pt-BR"
+                    |> step (EditBirthday "2512")
+                    |> step ChooseSign
+                    |> Expect.all
+                        [ Main.view >> Query.fromHtml >> Query.has [ text "Voltar", text "Escolha seu signo" ]
+                        , Main.view >> Query.fromHtml >> Query.hasNot [ tag "form" ]
+                        , step CloseSignPicker >> Main.view >> Query.fromHtml >> Query.has [ tag "input", attribute (HA.value "2512") ]
+                        ]
+        , test "a sign-only reading offers one path to the full reading without empty sections" <|
+            \_ ->
+                home "en"
+                    |> step ChooseSign
                     |> step (SelectHoroscopeId "aries")
                     |> Main.view
                     |> Query.fromHtml
-                    |> Query.has [ text "Choose your birth date to discover this reading." ]
+                    |> Expect.all
+                        [ Query.has [ text "Enter your birth date to see your master and biorhythm too.", text "View full reading" ]
+                        , Query.hasNot [ tag "nav" ]
+                        ]
+        , test "cancelling a sign change returns to the same horoscope" <|
+            \_ ->
+                home "en"
+                    |> step ChooseSign
+                    |> step (SelectHoroscopeId "taurus")
+                    |> step ChooseSign
+                    |> step CloseSignPicker
+                    |> (\model -> ( model.isDatePickerOpen, model.isSignPickerOpen, model.selectedHoroscopeId ))
+                    |> Expect.equal ( False, False, Just "taurus" )
+        , test "escape cannot dismiss the initial birthday form" <|
+            \_ ->
+                home "pt-BR"
+                    |> step CloseDatePicker
+                    |> .isDatePickerOpen
+                    |> Expect.equal True
         , test "the calendar starts collapsed and opens immediately when editing a saved birthday" <|
             \_ ->
                 let
@@ -116,20 +154,28 @@ all =
                     |> step (EditBirthday "06/15/1990")
                     |> (\model -> ( model.selectedDate, (step ApplyBirthday model).selectedDate, (step ApplyBirthday model).isDatePickerOpen ))
                     |> Expect.equal ( Nothing, Just (Date.fromCalendarDate 1990 Jun 15), False )
+        , test "the numeric keyboard shows a formatted date before saving" <|
+            \_ ->
+                home "pt-BR"
+                    |> step (EditBirthday "25121990")
+                    |> (\model -> ( model.birthdayInput, model.selectedDate, (step ApplyBirthday model).selectedDate ))
+                    |> Expect.equal ( "25/12/1990", Nothing, Just (Date.fromCalendarDate 1990 Dec 25) )
         , test "future birthday is rejected without updating the reading" <|
             \_ ->
                 initial
                     |> step (EditBirthday "09/09/2026")
                     |> step ApplyBirthday
                     |> (\model -> ( model.selectedDate, model.birthdayError ))
-                    |> Expect.equal ( Nothing, True )
-        , test "invalid birthday is rejected" <|
+                    |> Expect.equal ( Nothing, Just "Choose today’s date or an earlier one." )
+        , test "an invalid date has a localized message that clears on input" <|
             \_ ->
-                initial
-                    |> step (EditBirthday "02/31/1990")
+                home "pt-BR"
+                    |> step (EditBirthday "31/02/1990")
                     |> step ApplyBirthday
-                    |> .birthdayError
-                    |> Expect.equal True
+                    |> Expect.all
+                        [ Main.view >> Query.fromHtml >> Query.has [ attribute (HA.attribute "aria-invalid" "true"), text "Confira o dia, o mês e o ano." ]
+                        , step (EditBirthday "28/02/1990") >> .birthdayError >> Expect.equal Nothing
+                        ]
         , test "closing the form leaves the existing birthday untouched" <|
             \_ ->
                 initial
@@ -140,6 +186,16 @@ all =
                     |> step CloseDatePicker
                     |> .selectedDate
                     |> Expect.equal (Just (Date.fromCalendarDate 1990 Jun 15))
+        , test "a saved birthday waits for the local date before showing cycle values" <|
+            \_ ->
+                Main.init { isHome = True, initialTab = "horoscope", initialSign = Nothing, userBirthday = Just "1990-12-25", locale = "pt-BR" }
+                    |> Tuple.first
+                    |> Main.view
+                    |> Query.fromHtml
+                    |> Expect.all
+                        [ Query.has [ text "Preparando sua leitura…" ]
+                        , Query.hasNot [ text "0 dias de vida.", class "meuastral-cycles" ]
+                        ]
         , test "future stored birthday is ignored when the local date arrives" <|
             \_ ->
                 Main.init { isHome = False, initialTab = "biorhythm", initialSign = Nothing, userBirthday = Just "2099-01-01", locale = "en" }
@@ -168,9 +224,10 @@ all =
                     |> Expect.equal ( Nothing, False, True )
         , test "applying a birthday preserves the requested area and replaces the manual sign" <|
             \_ ->
-                initial
+                { initial | activeTab = AscentMasterTab }
+                    |> step ChooseSign
                     |> step (SelectHoroscopeId "aries")
-                    |> step (SelectWidgetTab AscentMasterTab)
+                    |> step ToggleDatePicker
                     |> step (EditBirthday "06/15/1990")
                     |> step ApplyBirthday
                     |> (\model -> ( model.activeTab, model.selectedHoroscopeId, model.isManualSign ))
@@ -183,12 +240,20 @@ all =
                     |> step (GotHoroscope (Ok [ { id = "taurus", name = "Taurus", resume = "Reading" } ]))
                     |> (\model -> ( model.selectedHoroscopeId, model.isManualSign, model.isDatePickerOpen ))
                     |> Expect.equal ( Just "taurus", True, False )
-        , test "a birthday reveals all three readings together" <|
+        , test "a birthday reveals all three readings together with links to each section" <|
             \_ ->
                 initial
                     |> step (EditBirthday "06/15/1990")
                     |> step ApplyBirthday
                     |> Main.view
                     |> Query.fromHtml
-                    |> Query.has [ text "Horoscope", text "Ascended Master", text "Biorhythm", text "Physical" ]
+                    |> Query.has
+                        [ text "Horoscope"
+                        , text "Ascended Master"
+                        , text "Biorhythm"
+                        , text "Physical"
+                        , attribute (HA.href "#reading-horoscope")
+                        , attribute (HA.href "#reading-master")
+                        , attribute (HA.href "#reading-biorhythm")
+                        ]
         ]

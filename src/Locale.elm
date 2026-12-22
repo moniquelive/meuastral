@@ -11,31 +11,33 @@ type alias Copy =
     , updateReadingLabel : String
     , changeSignLabel : String
     , manualSignLabel : String
-    , birthdaySignLabel : String
-    , masterBirthdayLabel : String
-    , cycleBirthdayLabel : String
+    , readingNav : String
+    , masterNav : String
+    , masterAction : String
+    , cycleAction : String
     , cycleScaleHint : String
     , cycleBelow : String
     , cycleAbove : String
     , cycleMiddle : String
     , changeBirthdayLabel : String
     , rayLabel : String
-    , chooseDateAction : String
     , calendarLabel : String
     , cycleChartHint : String
-    , chooseBirthdayLabel : String
+    , cycleStart : String
+    , cycleToday : String
     , birthdayHint : String
     , birthdayInputFormat : String
     , monthLabel : String
     , yearLabel : String
     , previousMonthLabel : String
     , nextMonthLabel : String
-    , birthdayInputLabel : String
     , applyBirthdayLabel : String
     , cancelLabel : String
     , invalidBirthday : String
+    , futureBirthday : String
     , calendarHint : String
     , retryLabel : String
+    , backLabel : String
     , chooseSignLabel : String
     , homeSignLabel : String
     , homeSignHint : String
@@ -44,10 +46,9 @@ type alias Copy =
     , fullReadingIncludes : String
     , fullReadingAction : String
     , birthdayExample : String
+    , readingLoading : String
     , readingDateLabel : String
     , birthdayRequired : String
-    , bornOnPrefix : String
-    , daysMiddle : String
     , daysSuffix : String
     , horoscopeTitle : String
     , horoscopeLoading : String
@@ -94,44 +95,45 @@ copy locale =
             { birthdayTitle = "Data de nascimento"
             , updateReadingLabel = "Atualizar leitura"
             , changeSignLabel = "Trocar signo"
-            , manualSignLabel = "Signo escolhido por você"
-            , birthdaySignLabel = "Signo da data de nascimento"
-            , masterBirthdayLabel = "Informar nascimento para ver meu mestre"
-            , cycleBirthdayLabel = "Informar nascimento para calcular biorritmo"
+            , manualSignLabel = "Você escolheu este signo. O mestre e o biorritmo continuam usando sua data de nascimento."
+            , readingNav = "Seções da leitura"
+            , masterNav = "Mestre"
+            , masterAction = "Descobrir meu mestre"
+            , cycleAction = "Calcular biorritmo"
             , cycleScaleHint = "A escala simbólica vai de −100% a +100%. Zero é o ponto médio do ciclo."
             , cycleBelow = "Abaixo do ponto médio hoje."
             , cycleAbove = "Acima do ponto médio hoje."
             , cycleMiddle = "No ponto médio hoje."
-            , changeBirthdayLabel = "Alterar data de nascimento"
+            , changeBirthdayLabel = "Alterar data"
             , rayLabel = "Raio"
-            , chooseDateAction = "Escolher data"
             , calendarLabel = "Escolher no calendário"
-            , cycleChartHint = "As curvas mostram os últimos 30 dias; os valores são de hoje."
-            , chooseBirthdayLabel = "Escolha sua data"
+            , cycleChartHint = "Cada curva mostra os últimos 30 dias. O ponto marca o valor de hoje."
+            , cycleStart = "Há 30 dias: "
+            , cycleToday = "Hoje: "
             , birthdayHint = "Sua data fica apenas neste dispositivo."
             , birthdayInputFormat = "dd/mm/aaaa"
             , monthLabel = "Mês"
             , yearLabel = "Ano"
             , previousMonthLabel = "Mês anterior"
             , nextMonthLabel = "Próximo mês"
-            , birthdayInputLabel = "Data de nascimento"
             , applyBirthdayLabel = "Ver minha leitura"
             , cancelLabel = "Cancelar"
-            , invalidBirthday = "Use dd/mm/aaaa com uma data válida até hoje."
-            , calendarHint = "Escolha o mês e o ano, depois selecione o dia."
+            , invalidBirthday = "Confira o dia, o mês e o ano. Exemplo: 25/12/1990."
+            , futureBirthday = "Escolha a data de hoje ou uma data anterior."
+            , calendarHint = "Selecione o dia para confirmar a data."
             , retryLabel = "Tentar novamente"
-            , chooseSignLabel = "Escolher meu signo"
-            , homeSignLabel = "Escolher signo"
-            , homeSignHint = "Horóscopo · Sem data"
+            , backLabel = "Voltar"
+            , chooseSignLabel = "Escolha seu signo"
+            , homeSignLabel = "Horóscopo por signo"
+            , homeSignHint = "Sem data de nascimento"
             , alternative = "ou"
             , fullReadingTitle = "Leitura completa"
-            , fullReadingIncludes = "Horóscopo, mestre e biorritmo"
+            , fullReadingIncludes = "Horóscopo, mestre ascensionado e biorritmo"
             , fullReadingAction = "Ver leitura completa"
-            , birthdayExample = "Ex. 25/12/1990"
+            , birthdayExample = "Ex.: 25/12/1990"
+            , readingLoading = "Preparando sua leitura…"
             , readingDateLabel = "Leitura de"
-            , birthdayRequired = "Escolha sua data de nascimento para descobrir esta leitura."
-            , bornOnPrefix = "As pessoas nascidas em "
-            , daysMiddle = " possuem mais ou menos "
+            , birthdayRequired = "Informe sua data de nascimento para ver também seu mestre e seu biorritmo."
             , daysSuffix = " dias de vida."
             , horoscopeTitle = "Horóscopo"
             , horoscopeLoading = "Carregando horóscopo diário..."
@@ -151,45 +153,46 @@ copy locale =
             { birthdayTitle = "Birth date"
             , updateReadingLabel = "Update reading"
             , changeSignLabel = "Change sign"
-            , manualSignLabel = "Sign chosen by you"
-            , birthdaySignLabel = "Sign from your birth date"
-            , masterBirthdayLabel = "Enter birth date to find my master"
-            , cycleBirthdayLabel = "Enter birth date to calculate biorhythm"
+            , manualSignLabel = "You chose this sign. Your master and biorhythm still use your birth date."
+            , readingNav = "Reading sections"
+            , masterNav = "Master"
+            , masterAction = "Find my master"
+            , cycleAction = "Calculate my biorhythm"
             , cycleScaleHint = "The symbolic scale runs from −100% to +100%. Zero is the midpoint of the cycle."
             , cycleBelow = "Below the midpoint today."
             , cycleAbove = "Above the midpoint today."
             , cycleMiddle = "At the midpoint today."
             , changeBirthdayLabel = "Change birth date"
             , rayLabel = "Ray"
-            , chooseDateAction = "Choose date"
             , calendarLabel = "Choose on the calendar"
-            , cycleChartHint = "Curves show the last 30 days; values are for today."
-            , chooseBirthdayLabel = "Choose your birth date"
+            , cycleChartHint = "Each curve shows the last 30 days. The dot marks today’s value."
+            , cycleStart = "30 days ago: "
+            , cycleToday = "Today: "
             , birthdayHint = "Your date stays on this device."
             , birthdayInputFormat = "mm/dd/yyyy"
             , monthLabel = "Month"
             , yearLabel = "Year"
             , previousMonthLabel = "Previous month"
             , nextMonthLabel = "Next month"
-            , birthdayInputLabel = "Birth date"
             , applyBirthdayLabel = "View my reading"
             , cancelLabel = "Cancel"
-            , invalidBirthday = "Use mm/dd/yyyy with a valid date on or before today."
-            , calendarHint = "Choose the month and year, then select the day."
+            , invalidBirthday = "Check the month, day and year. Example: 12/25/1990."
+            , futureBirthday = "Choose today’s date or an earlier one."
+            , calendarHint = "Select a day to confirm your birth date."
             , retryLabel = "Try again"
-            , chooseSignLabel = "Choose my sign"
-            , homeSignLabel = "Choose a sign"
-            , homeSignHint = "Horoscope · No birth date"
+            , backLabel = "Back"
+            , chooseSignLabel = "Choose your sign"
+            , homeSignLabel = "Horoscope by sign"
+            , homeSignHint = "No birth date needed"
             , alternative = "or"
             , fullReadingTitle = "Full reading"
-            , fullReadingIncludes = "Horoscope, master and biorhythm"
+            , fullReadingIncludes = "Horoscope, ascended master and biorhythm"
             , fullReadingAction = "View full reading"
             , birthdayExample = "e.g. 12/25/1990"
+            , readingLoading = "Preparing your reading…"
             , readingDateLabel = "Reading for"
-            , birthdayRequired = "Choose your birth date to discover this reading."
-            , bornOnPrefix = "People born on "
-            , daysMiddle = " have about "
-            , daysSuffix = " days of life."
+            , birthdayRequired = "Enter your birth date to see your master and biorhythm too."
+            , daysSuffix = " days since birth."
             , horoscopeTitle = "Horoscope"
             , horoscopeLoading = "Loading daily horoscope..."
             , horoscopeUnavailable = "The daily horoscope is unavailable right now. Please try again shortly."

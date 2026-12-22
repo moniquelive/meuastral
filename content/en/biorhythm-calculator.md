@@ -9,7 +9,7 @@ interactiveWidget: true
 initialTab: biorhythm
 widgetId: biorhythm-calculator
 widgetTitle: "Calculate your biorhythm today"
-widgetDescription: "Choose your birth date below to see today's physical, emotional, and intellectual cycles immediately. The calculation stays in your browser."
+widgetDescription: "Use your birth date to see your physical, emotional and intellectual cycles."
 ---
 
 This free online biorhythm calculator turns your birth date into three classic repeating cycles for today: physical energy, emotional balance, and intellectual focus. Enter your date in the calculator above to consult your biorhythm without creating an account.

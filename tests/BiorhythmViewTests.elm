@@ -1,10 +1,12 @@
 module BiorhythmViewTests exposing (all)
 
 import BiorhythmView
+import Expect
+import Html.Attributes as HA
 import Locale
 import Test exposing (Test, describe, test)
 import Test.Html.Query as Query
-import Test.Html.Selector exposing (text)
+import Test.Html.Selector exposing (attribute, text)
 
 
 all : Test
@@ -43,4 +45,12 @@ all =
                 BiorhythmView.content (Locale.fromString "pt-BR") 12625
                     |> Query.fromHtml
                     |> Query.has [ text "-51,96%", text "Abaixo do ponto médio hoje.", text "A escala simbólica vai de −100% a +100%." ]
+        , test "each chart has an accessible summary with the starting and current values" <|
+            \_ ->
+                BiorhythmView.content (Locale.fromString "pt-BR") 30
+                    |> Query.fromHtml
+                    |> Expect.all
+                        [ Query.findAll [ attribute (HA.attribute "role" "img") ] >> Query.count (Expect.equal 3)
+                        , Query.has [ attribute (HA.attribute "aria-label" "Físico. Há 30 dias: 0,00%. Hoje: 94,23%.") ]
+                        ]
         ]

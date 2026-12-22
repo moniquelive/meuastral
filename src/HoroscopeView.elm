@@ -8,52 +8,28 @@ import Html.Events as HE
 
 content : (HoroscopeId -> msg) -> Maybe String -> Bool -> Horoscope -> List Horoscope -> Html msg
 content onSelect statusMessage showSigns selectedHoroscope horoscopes =
-    div [ class "grid justify-items-center pt-3 box-content min-w-0 w-full", HA.id "sign-picker", HA.tabindex -1 ]
-        (case statusMessage of
-            Just message ->
-                [ statusCard message ]
+    case statusMessage of
+        Just message ->
+            H.p [ HA.attribute "role" "status" ] [ H.text message ]
 
-            Nothing ->
-                if showSigns then
-                    [ div [ class "meuastral-signs" ]
-                        (horoscopeSymbols onSelect selectedHoroscope.id horoscopes)
-                    ]
+        Nothing ->
+            if showSigns then
+                div [ class "meuastral-signs", HA.id "sign-picker" ]
+                    (List.map (horoscopeSymbol onSelect selectedHoroscope.id) horoscopes)
 
-                else
-                    [ horoscopeCard selectedHoroscope ]
-        )
-
-
-statusCard : String -> Html msg
-statusCard message =
-    div
-        [ class "card w-full max-w-96 bg-base-100 shadow-xl"
-        , HA.attribute "role" "status"
-        ]
-        [ H.article [ class "card-body" ]
-            [ H.p [] [ H.text message ]
-            ]
-        ]
+            else
+                horoscopeCard selectedHoroscope
 
 
 horoscopeCard : Horoscope -> Html msg
 horoscopeCard horoscopeData =
-    div
-        [ class "card w-full max-w-96 bg-base-100 shadow-xl"
-        , HA.id "horoscope-reading"
-        , HA.tabindex -1
-        , HA.attribute "aria-live" "polite"
-        ]
-        [ H.article [ class "card-body" ]
-            [ H.h2 [ class "card-title" ] [ H.text horoscopeData.name ]
-            , H.p [] [ H.text horoscopeData.resume ]
+    H.article [ HA.id "horoscope-reading", HA.attribute "aria-live" "polite" ]
+        [ H.h3 []
+            [ H.span [ class ("ai " ++ horoscopeData.id), HA.attribute "aria-hidden" "true" ] []
+            , H.text horoscopeData.name
             ]
+        , H.p [] [ H.text horoscopeData.resume ]
         ]
-
-
-horoscopeSymbols : (HoroscopeId -> msg) -> HoroscopeId -> List Horoscope -> List (Html msg)
-horoscopeSymbols onSelect selectedId horoscopes =
-    List.map (horoscopeSymbol onSelect selectedId) horoscopes
 
 
 horoscopeSymbol : (HoroscopeId -> msg) -> HoroscopeId -> Horoscope -> Html msg

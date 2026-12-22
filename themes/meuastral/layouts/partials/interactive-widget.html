@@ -1,36 +1,9 @@
 {{- $page := .page -}}
 {{- $isEnglish := eq $page.Site.Language.Lang "en" -}}
 {{- $initialTab := .initialTab | default "horoscope" -}}
-{{- $birthdayTitle := cond $isEnglish "My birthday" "Data do meu aniversário" -}}
-{{- $changeDate := cond $isEnglish "Change date" "Alterar data" -}}
-{{- $todayReading := cond $isEnglish "Today's reading" "Leitura de hoje" -}}
-{{- $loadingTitle := cond (eq $initialTab "biorhythm") $page.Site.Language.Params.biorhythmLabel $page.Site.Language.Params.horoscopeLabel -}}
-{{- if eq $initialTab "master" }}{{ $loadingTitle = $page.Site.Language.Params.ascendedMastersLabel }}{{ end -}}
-{{- $loadingText := cond $isEnglish "Preparing your interactive reading…" "Preparando sua consulta interativa…" -}}
-<div class="app-stage__shell interactive-widget-shell">
-  <noscript>
-    <p class="meuastral-fallback-note">{{ cond $isEnglish "Enable JavaScript to use the interactive reading. You can still read the" "Ative o JavaScript para usar a consulta interativa. Você ainda pode ler o" }} <a href="{{ cond $isEnglish "/en/horoscope/" "/horoscopo/" }}">{{ cond $isEnglish "daily horoscope" "horóscopo diário" }}</a>.</p>
-  </noscript>
-  <div class="home-app-mount" data-elm-mount data-elm-state="loading" data-elm-initial-tab="{{ $initialTab }}" aria-busy="true">
-    <div id="elm-root" data-elm-root>
-      <div class="meuastral-widget meuastral-widget--fallback">
-        <section class="meuastral-date-control min-w-0">
-          <button class="meuastral-date-toggle" type="button" disabled aria-expanded="false">
-            <span class="meuastral-date-toggle__label">{{ $birthdayTitle }}</span>
-            <span class="meuastral-date-toggle__value">{{ $todayReading }}</span>
-            <span class="meuastral-date-toggle__meta">{{ cond $isEnglish "Choose your birth date to calculate today's cycles." "Escolha sua data de nascimento para calcular os ciclos de hoje." }}</span>
-            <span class="meuastral-date-toggle__action">{{ $changeDate }}</span>
-          </button>
-        </section>
-        <section class="meuastral-reading-section min-w-0">
-          <div class="card w-full max-w-96 bg-base-100 shadow-xl">
-            <article class="card-body">
-              <h2 class="card-title">{{ $loadingTitle }}</h2>
-              <p>{{ $loadingText }}</p>
-            </article>
-          </div>
-        </section>
-      </div>
-    </div>
+<div class="home-app-mount" data-elm-mount data-elm-state="loading" data-elm-initial-tab="{{ $initialTab }}">
+  <div id="elm-root" data-elm-root>
+    <noscript><p>{{ $page.Site.Language.Params.noscript }}</p></noscript>
+    <a class="text-link" href="{{ cond $isEnglish "/en/horoscope/" "/horoscopo/" }}">{{ cond $isEnglish "Read the daily horoscope by sign" "Ver o horóscopo diário por signo" }} <span aria-hidden="true">→</span></a>
   </div>
 </div>

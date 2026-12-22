@@ -9,7 +9,7 @@ interactiveWidget: true
 initialTab: biorhythm
 widgetId: calculadora-de-biorritmo
 widgetTitle: "Consulte seu biorritmo hoje"
-widgetDescription: "Escolha sua data de nascimento abaixo para calcular agora os ciclos físico, emocional e intelectual de hoje. O cálculo fica no seu navegador."
+widgetDescription: "Use sua data de nascimento para ver os ciclos físico, emocional e intelectual."
 ---
 
 Esta calculadora de biorritmo online transforma sua data de nascimento em três ciclos clássicos para hoje: energia física, equilíbrio emocional e foco intelectual. Informe a data no cálculo acima para consultar seu biorritmo grátis e sem cadastro.

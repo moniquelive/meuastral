@@ -47,7 +47,7 @@ describe("Workers Static Assets cache policy", () => {
   });
 
   it("revalidates non-fingerprinted images and manifests daily", () => {
-    for (const extension of ["avif", "ico", "json", "png", "webp"]) {
+    for (const extension of ["avif", "ico", "json", "png", "svg", "webp"]) {
       assert.match(
         headersFile,
         new RegExp(

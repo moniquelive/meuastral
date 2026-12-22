@@ -1,75 +1,110 @@
-.birthday-calendar {
-  background: var(--ma-paper);
-  border: 1px solid var(--ma-widget-border);
-  border-radius: 16px;
-  padding: 0.65rem;
-  width: 100%;
+.meuastral-calendar summary {
+  align-items: center;
+  border-radius: .875rem;
+  color: var(--ma-accent);
+  cursor: pointer;
+  display: flex;
+  height: var(--field-height);
+  justify-content: center;
+  position: absolute;
+  right: 0;
+  top: 0;
+  width: var(--field-height);
 }
+
+.meuastral-calendar summary::before {
+  background: currentColor;
+  content: "";
+  height: 1.5rem;
+  mask: url("/icons.svg#calendar") center / contain no-repeat;
+  width: 1.5rem;
+}
+
+.meuastral-calendar[open] summary,
+.meuastral-calendar summary:hover { background: var(--ma-tint); }
+.meuastral-calendar-hint { margin-block: 1rem .75rem; }
+.birthday-calendar { margin-bottom: .75rem; }
 
 .birthday-calendar__navigation {
   align-items: end;
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) minmax(0, 0.75fr) 2rem;
-  gap: 0.25rem;
-  margin-bottom: 0.75rem;
+  gap: .5rem;
+  grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr) repeat(2, var(--ma-target));
+  margin-bottom: .75rem;
 }
 
-.birthday-calendar label {
-  color: var(--ma-plum-900);
-  font-size: 0.8rem;
-  font-weight: 700;
-  min-width: 0;
-}
-
-.birthday-calendar label span {
-  display: block;
-  margin-bottom: 0.25rem;
-}
+.birthday-calendar__navigation label { margin: 0; }
 
 .birthday-calendar select {
-  background: var(--ma-cream);
-  border: 1px solid var(--ma-border);
-  border-radius: 8px;
+  background: var(--ma-subtle);
+  border: 1px solid var(--ma-control);
+  border-radius: .75rem;
   color: var(--ma-ink);
-  font: inherit;
-  min-height: 44px;
+  cursor: pointer;
+  display: block;
+  font-size: max(1rem, 16px);
+  font-weight: 500;
+  height: var(--ma-target);
+  margin-top: .25rem;
+  padding-inline: .25rem;
   width: 100%;
 }
 
 .birthday-calendar button {
-  border-radius: 8px;
-  color: var(--ma-plum-900);
-  cursor: pointer;
-  min-height: 44px;
+  border-radius: 1.5rem;
+  color: var(--ma-heading);
+  font-variant-numeric: tabular-nums;
+  min-height: var(--ma-target);
 }
 
 .birthday-calendar__navigation button {
-  font-size: 1.6rem;
+  background: var(--ma-tint);
+  color: var(--ma-accent);
+  font-size: 1.75rem;
+  line-height: 1;
 }
 
 .birthday-calendar__days {
   display: grid;
-  gap: 0.15rem;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   text-align: center;
 }
 
 .birthday-calendar__days span {
   color: var(--ma-muted);
-  font-size: 0.75rem;
+  font-size: clamp(11px, 4cqi, .8125rem);
+  font-weight: 550;
 }
 
-.birthday-calendar button:hover:enabled {
-  background: var(--ma-gold-soft);
+.birthday-calendar__days button { font-size: min(1.0625rem, 7cqi); }
+.birthday-calendar button:hover:enabled { background: var(--ma-tint); color: var(--ma-accent); }
+.birthday-calendar button:disabled { cursor: default; opacity: .38; }
+.birthday-calendar button[aria-pressed="true"]:enabled { background: var(--ma-accent); color: var(--ma-on-accent); font-weight: 700; }
+
+@container (max-width: 19.5rem) {
+  .birthday-calendar__navigation { grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); }
+  .birthday-calendar__days { margin-inline: -8px; }
 }
 
-.birthday-calendar button[aria-pressed="true"] {
-  background: var(--ma-plum-900);
-  color: white;
-}
-
-.birthday-calendar button:disabled {
-  color: var(--ma-muted);
-  cursor: default;
-  opacity: 0.5;
+@container (max-width: 14rem) {
+  .meuastral-date-field input { padding-inline: .5rem; }
+  .meuastral-calendar summary {
+    background: var(--ma-subtle);
+    font-size: .9375rem;
+    gap: .5rem;
+    height: auto;
+    line-height: 1.3;
+    margin-top: .5rem;
+    min-height: var(--ma-target);
+    padding: .5rem;
+    position: static;
+    width: 100%;
+  }
+  .meuastral-calendar summary span {
+    height: auto;
+    position: static;
+    white-space: normal;
+    width: auto;
+  }
+  .birthday-calendar__navigation label { grid-column: span 2; }
 }

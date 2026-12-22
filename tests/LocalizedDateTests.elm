@@ -33,11 +33,18 @@ all =
                 , LocalizedDate.fromInput (Locale.fromString "en-US") "05/03/1977"
                 ]
                     |> Expect.equal [ Ok (fromCalendarDate 1977 May 3), Ok (fromCalendarDate 1977 May 3) ]
+        , test "accepts eight digits from a numeric keyboard in the same local order" <|
+            \_ ->
+                [ LocalizedDate.fromInput (Locale.fromString "pt-BR") "03051977"
+                , LocalizedDate.fromInput (Locale.fromString "en-US") "05031977"
+                ]
+                    |> Expect.equal [ Ok (fromCalendarDate 1977 May 3), Ok (fromCalendarDate 1977 May 3) ]
         , test "rejects impossible dates and incomplete or malformed years" <|
             \_ ->
-                [ "31/02/1990", "03/05/77", "3x/05/1977", "", "29/02/2025" ]
+                [ "31/02/1990", "03/05/77", "3x/05/1977", "", "29/02/2025", "31021990", "3011990", "12341990" ]
                     |> List.map (LocalizedDate.fromInput (Locale.fromString "pt-BR") >> Result.toMaybe)
-                    |> Expect.equal [ Nothing, Nothing, Nothing, Nothing, Nothing ]
+                    |> List.filterMap identity
+                    |> Expect.equal []
         , test "accepts a leap day" <|
             \_ ->
                 LocalizedDate.fromInput (Locale.fromString "pt-BR") "29/02/2024"

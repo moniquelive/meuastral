@@ -36,7 +36,6 @@ export function dailyHoroscopeMarkup(sign, locale, date = new Date()) {
     dateStyle: "long",
     timeZone: "America/Sao_Paulo",
   }).format(date);
-  const eyebrow = isEnglish ? "Today's horoscope" : "Horóscopo de hoje";
   const heading = isEnglish
     ? `${sign.name} horoscope today — ${formattedDate}`
     : `Horóscopo de ${sign.name} hoje — ${formattedDate}`;
@@ -49,7 +48,6 @@ export function dailyHoroscopeMarkup(sign, locale, date = new Date()) {
 
   return [
     '<section class="daily-horoscope" data-daily-horoscope>',
-    `<p class="content-eyebrow">${escapeHtml(eyebrow)}</p>`,
     `<h2>${escapeHtml(heading)}</h2>`,
     `<p class="daily-horoscope__reading">${escapeHtml(sign.resume)}</p>`,
     attribution,

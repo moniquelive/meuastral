@@ -95,8 +95,7 @@ view locale today selectedBirthday model =
             in
             H.div [ HA.class "birthday-calendar" ]
                 [ H.div [ HA.class "birthday-calendar__navigation" ]
-                    [ moveMonth -1 copy.previousMonthLabel
-                    , H.label []
+                    [ H.label []
                         [ H.span [] [ H.text copy.monthLabel ]
                         , H.select [ HE.onInput changeMonth ] (List.map monthOption months)
                         ]
@@ -109,6 +108,7 @@ view locale today selectedBirthday model =
                                 |> List.map yearOption
                             )
                         ]
+                    , moveMonth -1 copy.previousMonthLabel
                     , moveMonth 1 copy.nextMonthLabel
                     ]
                 , H.div [ HA.class "birthday-calendar__days" ]

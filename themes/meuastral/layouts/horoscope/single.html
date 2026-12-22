@@ -5,12 +5,11 @@
   {{- $zodiac = hugo.Data.zodiac.en -}}
 {{- end -}}
 {{- $sign := index $zodiac.signs .Params.sign -}}
-{{- $eyebrow := cond $isEnglish "Daily horoscope" "Horóscopo diário" -}}
-{{- $datesLabel := cond $isEnglish "Dates" "Período" -}}
+{{- $datesLabel := cond $isEnglish "Approximate dates" "Período aproximado" -}}
 {{- $elementLabel := cond $isEnglish "Element" "Elemento" -}}
 {{- $modalityLabel := cond $isEnglish "Modality" "Modalidade" -}}
 {{- $planetLabel := cond $isEnglish "Ruling planet" "Planeta regente" -}}
-{{- $interactiveLabel := cond $isEnglish "Read this sign in My reading" "Ver este signo em Minha leitura" -}}
+{{- $interactiveLabel := cond $isEnglish "Open in my reading" "Abrir na minha leitura" -}}
 {{- $biorhythmLabel := cond $isEnglish "Check your biorhythm" "Consultar biorritmo" -}}
 {{- $mastersLabel := cond $isEnglish "Find your ascended master" "Ver mestres ascensionados" -}}
 {{- $allSignsLabel := cond $isEnglish "See all signs" "Ver todos os signos" -}}
@@ -20,34 +19,28 @@
 {{- $relatedHeading := cond $isEnglish "Other signs" "Outros signos" -}}
 <main class="content-page">
   <article class="content-card">
-    <p class="content-eyebrow">{{ $eyebrow }}</p>
-    <h1>{{ .Title }}</h1>
-    {{ with .Params.description }}<p class="lead">{{ . }}</p>{{ end }}
-    <p class="content-meta">
-      {{ with $author }}{{ $byLabel }} {{ . }}{{ end }}
-      {{ if gt .Lastmod.Year 1 }}{{ with $author }} · {{ end }}{{ $updatedLabel }} {{ .Lastmod.Format "02/01/2006" }}{{ end }}
-    </p>
+    <a class="text-link" href="{{ .CurrentSection.RelPermalink }}"><span aria-hidden="true">←</span> {{ $allSignsLabel }}</a>
+    <h1 class="sign-title"><span class="ai {{ .Params.sign }}" aria-hidden="true"></span>{{ $sign.name }}</h1>
     {{ with $sign }}
     <section class="daily-horoscope" data-daily-horoscope>
-      <p class="content-eyebrow">{{ cond $isEnglish "Today's horoscope" "Horóscopo de hoje" }}</p>
-      <h2>{{ cond $isEnglish (printf "%s horoscope today" .name) (printf "Horóscopo de %s hoje" .name) }}</h2>
-      <p class="daily-horoscope__reading">{{ .focus }}</p>
-      <p class="daily-horoscope__date">{{ cond $isEnglish "The current daily reading is loaded when this page opens." "A leitura diária atual é carregada quando esta página abre." }}</p>
+      <h2>{{ cond $isEnglish "Today’s horoscope" "Horóscopo de hoje" }}</h2>
+      <p class="daily-horoscope__reading">{{ cond $isEnglish "Today’s reading is unavailable. You can still explore your sign below." "A leitura de hoje está indisponível. Você ainda pode conhecer seu signo abaixo." }}</p>
     </section>
-    {{ end }}
-    {{ with $sign }}
+    <h2 class="sign-heading">{{ cond $isEnglish (printf "About %s" .name) (printf "Sobre o signo de %s" .name) }}</h2>
     <dl class="sign-facts">
       <div><dt>{{ $datesLabel }}</dt><dd>{{ .dates }}</dd></div>
       <div><dt>{{ $elementLabel }}</dt><dd>{{ .element }}</dd></div>
       <div><dt>{{ $modalityLabel }}</dt><dd>{{ .modality }}</dd></div>
       <div><dt>{{ $planetLabel }}</dt><dd>{{ .rulingPlanet }}</dd></div>
     </dl>
-    <div class="prose content-prose">
-      <p>{{ .summary }}</p>
-      <p>{{ .focus }}</p>
-    </div>
     {{ end }}
+    <p class="content-meta">
+      {{ with $author }}{{ $byLabel }} {{ . }}{{ end }}
+      {{ if gt .Lastmod.Year 1 }}{{ with $author }} · {{ end }}{{ $updatedLabel }} {{ .Lastmod.Format (cond $isEnglish "Jan 2, 2006" "02/01/2006") }}{{ end }}
+    </p>
     <div class="prose content-prose">
+      <p>{{ $sign.summary }}</p>
+      <p>{{ $sign.focus }}</p>
       {{ .Content }}
     </div>
     <div class="resource-links">
@@ -63,14 +56,14 @@
     {{ with first 3 (sort $related "Weight" "asc") }}
     <section class="related-content">
       <h2>{{ $relatedHeading }}</h2>
-      <div class="content-grid" role="list" aria-label="{{ $relatedHeading }}">
+      <ul class="content-grid">
         {{ range . }}
-        <article class="content-link-card" role="listitem">
+        <li class="content-link-card">
           <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
           {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
-        </article>
+        </li>
         {{ end }}
-      </div>
+      </ul>
     </section>
     {{ end }}
   </article>

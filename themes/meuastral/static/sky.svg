@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 440 252" fill="#ffe3a8">
+  <defs>
+    <linearGradient id="moon" x1="0" y1="0" x2=".85" y2="1">
+      <stop stop-color="#fff4ca"/>
+      <stop offset=".58" stop-color="#ffdc94"/>
+      <stop offset="1" stop-color="#e69872"/>
+    </linearGradient>
+    <radialGradient id="halo">
+      <stop stop-color="#f6a873" stop-opacity=".25"/>
+      <stop offset="1" stop-color="#f6a873" stop-opacity="0"/>
+    </radialGradient>
+    <path id="star" d="M0-10Q1-1 8 0Q1 1 0 10Q-1 1-8 0Q-1-1 0-10"/>
+    <g id="point">
+      <circle r="2"/>
+      <circle r="4.5" fill="none" stroke="#ffe3a8" stroke-width=".6"/>
+    </g>
+    <path id="beam" d="M0-91v10M0 81v10M-91 0h10M81 0h10"/>
+  </defs>
+  <g transform="translate(220 126)">
+    <circle r="126" fill="url(#halo)"/>
+    <g fill="none" stroke="#f6ce96" stroke-width=".8">
+      <circle r="106" opacity=".55"/>
+      <circle r="101" stroke-dasharray="1 4.288" stroke-width="4" opacity=".65"/>
+      <circle r="77" opacity=".7"/>
+      <circle r="73" stroke-dasharray="1 3.58" opacity=".7"/>
+      <ellipse rx="184" ry="52" transform="rotate(-18)" opacity=".7"/>
+      <ellipse rx="154" ry="66" transform="rotate(23)" stroke-dasharray="2 5" opacity=".5"/>
+      <g opacity=".85">
+        <use href="#beam" transform="rotate(15)"/>
+        <use href="#beam" transform="rotate(30)"/>
+        <use href="#beam" transform="rotate(45)"/>
+        <use href="#beam" transform="rotate(60)"/>
+        <use href="#beam" transform="rotate(75)"/>
+      </g>
+      <path d="M-205 0H-80M80 0h125M0-120v40M0 80v40"/>
+      <path d="m-199-46 38-29 30 10 14-34m233 163 33 12 22-27 35 13" opacity=".56"/>
+    </g>
+    <path d="M-13-65A66.3 66.3 0 1 0 65 13A59 59 0 0 1-13-65Z" fill="url(#moon)"/>
+    <g fill="none" stroke="#88465c" stroke-width=".7" opacity=".55">
+      <path d="M-21-56A62 62 0 0 0 56 21M-26-49A57 57 0 0 0 49 26"/>
+      <path d="M-31-42A52 52 0 0 0 42 31" stroke-dasharray="1 2.5" stroke-width="3"/>
+      <path d="M-36-33A48 48 0 0 0 33 36"/>
+    </g>
+    <g transform="translate(24 -24)">
+      <circle r="23" fill="none" stroke="#ffdb9f" stroke-width=".8" stroke-dasharray="1 2.613"/>
+      <use href="#star" transform="rotate(45) scale(2.4 2.1)"/>
+      <use href="#star" transform="scale(3.4)" fill="#fff6d6"/>
+    </g>
+    <use href="#star" x="-106" transform="scale(1 1.5)"/>
+    <use href="#star" x="106" transform="scale(1 1.5)"/>
+    <use href="#star" y="-106"/>
+    <use href="#star" y="106"/>
+    <use href="#star" x="-161" y="-75"/>
+    <use href="#star" x="171" y="49"/>
+    <use href="#star" x="153" y="-94"/>
+    <use href="#star" x="-125" y="86"/>
+    <use href="#star" x="14" y="22"/>
+    <use href="#star" transform="translate(-18 -15) scale(.55)"/>
+    <use href="#star" transform="translate(-94 -87) scale(.6)"/>
+    <use href="#star" transform="translate(199 -31) scale(.7)"/>
+    <use href="#point" x="-199" y="-46"/>
+    <use href="#point" x="-117" y="-99"/>
+    <use href="#point" x="116" y="64"/>
+    <use href="#point" x="206" y="62"/>
+    <use href="#point" x="73" y="-77"/>
+    <use href="#point" x="-75" y="75"/>
+    <g transform="translate(-155 69) rotate(-22)">
+      <circle r="10" fill="#52345c" stroke="#fbdba6"/>
+      <path d="M-10-2A10 10 0 0 0 9 5Q-2 6-10-2" fill="url(#moon)"/>
+      <path d="M10-3C38 0 2 7-16 3Q-25 0-10-3" fill="none" stroke="#fbdba6"/>
+    </g>
+    <circle cx="170" cy="-65" r="6" fill="url(#moon)"/>
+    <path d="M-131-65h.1M149 76h.1M98-42h.1M-173-15h.1M-57-91h.1M-201 41h.1M123-87h.1M-137-39h.1M4-37h.1M54-7h.1M51-21h.1M89 86h.1M142 24h.1M-65 104h.1M-10-4h.1M38 8h.1M-95 30h.1M-129 39h.1M33 98h.1M182 95h.1M-102-54h.1" stroke="#ffedc9" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>
