@@ -1,0 +1,61 @@
+# Short cover copy, keyed by translationKey. Line breaks keep the title clear of the dial.
+home:
+  icon: moon
+  pt-br: { title: "Sua leitura\nde hoje", size: 104, caption: "Horóscopo e biorritmo" }
+  en: { title: "Your reading\ntoday", size: 85, caption: "Horoscope and biorhythm" }
+horoscope:
+  icon: sun
+  pt-br: { title: "Horóscopo\nde hoje", size: 100, caption: "Os 12 signos" }
+  en: { title: "Today’s\nhoroscope", size: 100, caption: "All 12 zodiac signs" }
+biorhythm-calculator:
+  icon: wave
+  pt-br: { title: "Biorritmo", size: 110, caption: "Calcule seus ciclos" }
+  en: { title: "Biorhythm", size: 104, caption: "Calculate your cycles" }
+ascended-masters:
+  icon: stars
+  pt-br: { title: "Mestres\nascensionados", size: 76, caption: "Por data de nascimento" }
+  en: { title: "Ascended\nmasters", size: 104, caption: "By birth date" }
+guides:
+  icon: book
+  pt-br: { title: "Guias", size: 130, caption: "Autoconhecimento" }
+  en: { title: "Guides", size: 130, caption: "Self-knowledge" }
+guide-ascended-masters-rays:
+  icon: stars
+  pt-br: { title: "Mestres\ne raios", size: 108, caption: "Guia e catálogo" }
+  en: { title: "Masters\nand rays", size: 108, caption: "Guide and directory" }
+guide-biorhythm-cycles:
+  icon: wave
+  pt-br: { title: "Como ler seu\nbiorritmo", size: 85, caption: "Guia de ciclos" }
+  en: { title: "Reading your\nbiorhythm", size: 83, caption: "A guide to cycles" }
+guide-combine-readings:
+  icon: book
+  pt-br: { title: "Como combinar\nas leituras", size: 70, caption: "Signo, biorritmo e data" }
+  en: { title: "Combining\nreadings", size: 94, caption: "Sign, cycles and birth date" }
+guide-daily-horoscope:
+  icon: sun
+  pt-br: { title: "Como usar o\nhoróscopo", size: 88, caption: "Guia de leitura diária" }
+  en: { title: "Using your\nhoroscope", size: 96, caption: "A daily reading guide" }
+about:
+  pt-br: { title: "Sobre o\nMeuAstral", size: 100 }
+  en: { title: "About\nMeuAstral", size: 100 }
+maintainer:
+  pt-br: { title: "Quem mantém\no MeuAstral", size: 75 }
+  en: { title: "Who maintains\nMeuAstral", size: 71 }
+funding:
+  pt-br: { title: "Como o site\nse financia", size: 92 }
+  en: { title: "How the site\nis funded", size: 87 }
+contact:
+  pt-br: { title: "Contato", size: 120 }
+  en: { title: "Contact", size: 120 }
+editorial:
+  pt-br: { title: "Política\neditorial", size: 106 }
+  en: { title: "Editorial\npolicy", size: 106 }
+methodology:
+  pt-br: { title: "Metodologia", size: 88 }
+  en: { title: "Methodology", size: 84 }
+privacy:
+  pt-br: { title: "Política de\nprivacidade", size: 90 }
+  en: { title: "Privacy\npolicy", size: 106 }
+terms:
+  pt-br: { title: "Termos de uso", size: 77 }
+  en: { title: "Terms of use", size: 87 }

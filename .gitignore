@@ -1,5 +1,6 @@
 # Distribution
 build/
+/resources/_gen/images/social/
 dist/
 .hugo_build.lock
 .build.lock/

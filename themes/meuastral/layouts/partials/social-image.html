@@ -1,0 +1,30 @@
+{{- $lang := .Site.Language.Lang -}}
+{{- $entry := index hugo.Data.social .TranslationKey | default hugo.Data.social.home -}}
+{{- $copy := index $entry $lang -}}
+{{- $icon := $entry.icon | default "moon" -}}
+{{- $title := $copy.title -}}
+{{- $size := $copy.size -}}
+{{- $caption := $copy.caption | default "meuastral.com" -}}
+{{- with .Params.sign -}}
+  {{- $icon = . -}}
+  {{- $title = (index hugo.Data.zodiac $lang "signs" .).name -}}
+  {{- $size = math.Min 138 (div 990 (strings.RuneCount $title)) -}}
+  {{- $caption = cond (eq $lang "en") "Daily horoscope" "Horóscopo diário" -}}
+{{- end -}}
+
+{{- $sky := resources.Get "social/sky.png" -}}
+{{- $symbol := resources.Get (printf "social/%s.png" $icon) -}}
+{{- $font := resources.Get "social/Caladea-Bold.ttf" -}}
+{{- $heading := images.Text $title (dict "font" $font "size" $size "color" "#fffaf3" "x" 78 "y" 305 "aligny" "center") -}}
+{{- $subtitle := images.Text $caption (dict "size" 40 "color" "#ffe2aa" "x" 80 "y" 518 "aligny" "center") -}}
+{{- $cover := $sky.Filter (images.Overlay $symbol 758 165) $heading $subtitle (images.Process "jpg q90") -}}
+{{- $path := printf "social/%s/%s.jpg" $lang .TranslationKey -}}
+{{- $image := resources.Copy $path $cover | fingerprint -}}
+{{- $alt := printf "MeuAstral — %s · %s" (replace $title "\n" " ") $caption -}}
+<meta property="og:image" content="{{ $image.Permalink }}">
+<meta property="og:image:type" content="{{ $image.MediaType.Type }}">
+<meta property="og:image:width" content="{{ $image.Width }}">
+<meta property="og:image:height" content="{{ $image.Height }}">
+<meta property="og:image:alt" content="{{ $alt }}">
+<meta name="twitter:image" content="{{ $image.Permalink }}">
+<meta name="twitter:image:alt" content="{{ $alt }}">

@@ -45,6 +45,10 @@ for (const filePath of htmlFiles) {
     canonicalUrls.add(canonical);
   }
 
+  if (canonical === new URL(pagePath, siteOrigin).href) {
+    checkSocialImage(html, pagePath, pageLabel);
+  }
+
   for (const reference of htmlReferences(html)) {
     const target = localBuildTarget(reference, pagePath);
 
@@ -131,6 +135,28 @@ function linkHref(html, relation) {
   const tags = [...html.matchAll(/<link\b[^>]*>/gi)].map(match => match[0]);
   const tag = tags.find(candidate => htmlAttribute(candidate, 'rel') === relation);
   return tag ? htmlAttribute(tag, 'href') : '';
+}
+
+function checkSocialImage(html, pagePath, pageLabel) {
+  const meta = new Map();
+  for (const [tag] of html.matchAll(/<meta\b[^>]*>/gi)) {
+    const key = htmlAttribute(tag, 'property') || htmlAttribute(tag, 'name');
+    meta.set(key, htmlAttribute(tag, 'content'));
+  }
+
+  const image = meta.get('og:image');
+  const lang = pagePath.startsWith('/en/') ? 'en' : 'pt-br';
+  if (!image?.startsWith(`${siteOrigin}/social/${lang}/`) ||
+      !/\.[a-f0-9]{64}\.jpg$/.test(image) ||
+      !fileSet.has(localBuildTarget(image, pagePath))) {
+    errors.push(`${pageLabel}: missing or invalid versioned social image`);
+  }
+  if (meta.get('og:image:type') !== 'image/jpeg' ||
+      meta.get('og:image:width') !== '1200' || meta.get('og:image:height') !== '630' ||
+      !meta.get('og:image:alt') || meta.get('twitter:card') !== 'summary_large_image' ||
+      meta.get('twitter:image') !== image || meta.get('twitter:image:alt') !== meta.get('og:image:alt')) {
+    errors.push(`${pageLabel}: invalid Open Graph or Twitter image metadata`);
+  }
 }
 
 function htmlReferences(html) {
