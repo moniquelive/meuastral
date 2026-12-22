@@ -737,13 +737,20 @@ summary::-webkit-details-marker { display: none; }
 .site-footer :focus-visible { outline-color: #ffda97; }
 
 .ad-slot {
-  margin: 2rem auto 0;
+  margin: 2rem auto;
   max-width: 56rem;
   min-height: 120px;
   text-align: center;
 }
 
-.ad-slot__label { color: var(--ma-muted); font-size: .8125rem; }
+.ad-slot__label { color: var(--ma-muted); font-size: .8125rem; margin-bottom: .5rem; }
+.ads-unavailable .ad-slot,
+.ad-slot:has([data-ad-status="unfilled"]) { display: none; }
+
+@media (max-width: 50rem) {
+  .ad-slot { min-height: 280px; }
+}
+
 [data-consent-placement]:not(:has(.cookie-consent:not(.is-hidden))),
 .cookie-consent.is-hidden { display: none; }
 

@@ -13,14 +13,24 @@ import Time exposing (Month(..))
 
 initial : Main.Model
 initial =
-    Main.init { isHome = False, initialTab = "biorhythm", initialSign = Nothing, userBirthday = Nothing, locale = "en" }
+    Main.init
+        { isHome = False
+        , initialTab = "biorhythm"
+        , initialSign = Nothing
+        , userBirthday = Nothing
+        , locale = "en"
+        , readingLinks =
+            [ ( "guide-biorhythm-cycles", "/en/guides/how-to-read-biorhythm-cycles/" )
+            , ( "guide-ascended-masters-rays", "/en/guides/ascended-masters-and-rays/" )
+            ]
+        }
         |> Tuple.first
         |> step (GotToday (Date.fromCalendarDate 2026 Sep 8))
 
 
 home : String -> Main.Model
 home locale =
-    Main.init { isHome = True, initialTab = "horoscope", initialSign = Nothing, userBirthday = Nothing, locale = locale }
+    Main.init { isHome = True, initialTab = "horoscope", initialSign = Nothing, userBirthday = Nothing, locale = locale, readingLinks = [] }
         |> Tuple.first
         |> step (GotToday (Date.fromCalendarDate 2026 Sep 8))
 
@@ -99,6 +109,30 @@ all =
                     |> Expect.all
                         [ Query.has [ text "Enter your birth date to see your master and biorhythm too.", text "View full reading" ]
                         , Query.hasNot [ tag "nav" ]
+                        ]
+        , test "the sign link follows the selected reading and stays out of the picker" <|
+            \_ ->
+                let
+                    leao =
+                        attribute (HA.href "/horoscopo/leao/")
+
+                    reading =
+                        Main.init
+                            { isHome = True
+                            , initialTab = "horoscope"
+                            , initialSign = Just "leo"
+                            , userBirthday = Nothing
+                            , locale = "pt-BR"
+                            , readingLinks = [ ( "horoscope-leo", "/horoscopo/leao/" ), ( "horoscope-taurus", "/horoscopo/touro/" ) ]
+                            }
+                            |> Tuple.first
+                            |> step (GotHoroscope (Ok [ { id = "leo", name = "Leão", resume = "Hoje." }, { id = "taurus", name = "Touro", resume = "Hoje." } ]))
+                in
+                reading
+                    |> Expect.all
+                        [ Main.view >> Query.fromHtml >> Query.find [ leao ] >> Query.has [ text "Conheça o signo de Leão" ]
+                        , step ChooseSign >> Main.view >> Query.fromHtml >> Query.hasNot [ leao ]
+                        , step (SelectHoroscopeId "taurus") >> Main.view >> Query.fromHtml >> Query.has [ attribute (HA.href "/horoscopo/touro/"), text "Conheça o signo de Touro" ]
                         ]
         , test "cancelling a sign change returns to the same horoscope" <|
             \_ ->
@@ -188,7 +222,7 @@ all =
                     |> Expect.equal (Just (Date.fromCalendarDate 1990 Jun 15))
         , test "a saved birthday waits for the local date before showing cycle values" <|
             \_ ->
-                Main.init { isHome = True, initialTab = "horoscope", initialSign = Nothing, userBirthday = Just "1990-12-25", locale = "pt-BR" }
+                Main.init { isHome = True, initialTab = "horoscope", initialSign = Nothing, userBirthday = Just "1990-12-25", locale = "pt-BR", readingLinks = [] }
                     |> Tuple.first
                     |> Main.view
                     |> Query.fromHtml
@@ -198,7 +232,7 @@ all =
                         ]
         , test "future stored birthday is ignored when the local date arrives" <|
             \_ ->
-                Main.init { isHome = False, initialTab = "biorhythm", initialSign = Nothing, userBirthday = Just "2099-01-01", locale = "en" }
+                Main.init { isHome = False, initialTab = "biorhythm", initialSign = Nothing, userBirthday = Just "2099-01-01", locale = "en", readingLinks = [] }
                     |> Tuple.first
                     |> step (GotHoroscope (Ok [ { id = "capricorn", name = "Capricorn", resume = "Reading" } ]))
                     |> step (GotToday (Date.fromCalendarDate 2026 Sep 8))
@@ -234,7 +268,7 @@ all =
                     |> Expect.equal ( AscentMasterTab, Just "gemini", False )
         , test "a saved manual sign survives date and provider initialization" <|
             \_ ->
-                Main.init { isHome = True, initialTab = "horoscope", initialSign = Just "taurus", userBirthday = Just "1990-06-15", locale = "en" }
+                Main.init { isHome = True, initialTab = "horoscope", initialSign = Just "taurus", userBirthday = Just "1990-06-15", locale = "en", readingLinks = [] }
                     |> Tuple.first
                     |> step (GotToday (Date.fromCalendarDate 2026 Sep 8))
                     |> step (GotHoroscope (Ok [ { id = "taurus", name = "Taurus", resume = "Reading" } ]))
@@ -255,5 +289,7 @@ all =
                         , attribute (HA.href "#reading-horoscope")
                         , attribute (HA.href "#reading-master")
                         , attribute (HA.href "#reading-biorhythm")
+                        , attribute (HA.href "/en/guides/ascended-masters-and-rays/")
+                        , attribute (HA.href "/en/guides/how-to-read-biorhythm-cycles/")
                         ]
         ]

@@ -25,6 +25,15 @@ for (const filePath of htmlFiles) {
     errors.push(`${pageLabel}: viewport prevents browser zoom`);
   }
 
+  if (/<script\b[^>]*\bsrc=["']?https:\/\/www\.googletagmanager\.com\/gtag\/js/i.test(html)) {
+    errors.push(`${pageLabel}: Google Analytics must wait for consent`);
+  }
+
+  const slots = html.match(/<ins\b[^>]*\bdata-ad-slot=[^>]*>/gi) ?? [];
+  if (slots.length > 1 || slots.some(tag => !/^\d+$/.test(htmlAttribute(tag, 'data-ad-slot')))) {
+    errors.push(`${pageLabel}: expected at most one numeric AdSense slot ID`);
+  }
+
   for (const duplicateId of duplicateHtmlIds(html)) {
     errors.push(`${pageLabel}: duplicate id "${duplicateId}"`);
   }
@@ -126,12 +135,16 @@ function linkHref(html, relation) {
 
 function htmlReferences(html) {
   const tags = [...html.matchAll(/<[a-z][^>]*>/gi)].map(match => match[0]);
+  const readingLinks = htmlAttribute(html, 'data-reading-links');
 
-  return tags.flatMap(tag => {
+  const references = tags.flatMap(tag => {
     return [...tag.matchAll(/\b(?:href|src)=(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)]
       .map(match => match[1] ?? match[2] ?? match[3])
       .filter(Boolean);
   });
+
+  if (readingLinks) references.push(...Object.values(JSON.parse(decodeXml(readingLinks))));
+  return references;
 }
 
 function localBuildTarget(reference, pagePath) {

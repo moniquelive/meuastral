@@ -46,6 +46,7 @@ if (root && window.Elm?.Main) {
     node: root,
     flags: {
       isHome: mount.closest('.home-hub') !== null,
+      readingLinks: Object.entries(JSON.parse(mount.dataset.readingLinks || '{}')),
       userBirthday,
       locale,
       initialTab: linkedSign ? 'horoscope' : (linkedTab || savedReading?.tab || mount.dataset.elmInitialTab || 'horoscope'),

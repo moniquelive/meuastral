@@ -1,6 +1,6 @@
 {{- $isEnglish := eq .Site.Language.Lang "en" -}}
 {{- $title := cond $isEnglish "Analytics cookies" "Cookies de audiência" -}}
-{{- $text := cond $isEnglish "May MeuAstral use cookies to measure site traffic? Ads may appear either way." "O MeuAstral pode usar cookies para medir a audiência do site? Anúncios podem aparecer mesmo se você recusar." -}}
+{{- $text := cond $isEnglish "May MeuAstral use cookies to measure visits and ad performance? Ads may appear either way." "O MeuAstral pode usar cookies para medir visitas e o desempenho dos anúncios? Anúncios podem aparecer mesmo se você recusar." -}}
 {{- $accept := cond $isEnglish "Accept" "Aceitar" -}}
 {{- $reject := cond $isEnglish "Reject" "Recusar" -}}
 {{- $privacy := cond $isEnglish "Privacy policy" "Política de privacidade" -}}
@@ -24,16 +24,32 @@
     const accept = banner.querySelector('[data-cookie-action="accept"]');
     const reject = banner.querySelector('[data-cookie-action="reject"]');
     const gpc = navigator.globalPrivacyControl === true;
+    const measurementId = {{ .Site.Params.analyticsMeasurementId }};
+    let analyticsStarted = false;
     let previouslyFocusedElement = null;
     const placement = document.querySelector('[data-consent-placement]');
     if (placement && banner) placement.append(banner);
 
     const updateAnalytics = function (choice) {
       const allowed = !gpc && choice === 'accepted';
-      window['ga-disable-UA-31528282-1'] = !allowed;
-      window.gtag?.('consent', 'update', {
+      window['ga-disable-' + measurementId] = !allowed;
+      if (!measurementId || !window.gtag) return;
+      window.gtag('consent', 'update', {
         analytics_storage: allowed ? 'granted' : 'denied'
       });
+      if (!allowed || analyticsStarted) return;
+
+      analyticsStarted = true;
+      window.gtag('js', new Date());
+      window.gtag('config', measurementId, {
+        page_location: location.origin + location.pathname,
+        allow_google_signals: false,
+        allow_ad_personalization_signals: false
+      });
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = 'https://www.googletagmanager.com/gtag/js?id=' + measurementId;
+      document.head.append(script);
     };
 
     const readChoice = function () {

@@ -10,6 +10,9 @@ type alias Copy =
     { birthdayTitle : String
     , updateReadingLabel : String
     , changeSignLabel : String
+    , aboutSign : String
+    , masterGuide : String
+    , cycleGuide : String
     , manualSignLabel : String
     , readingNav : String
     , masterNav : String
@@ -95,6 +98,9 @@ copy locale =
             { birthdayTitle = "Data de nascimento"
             , updateReadingLabel = "Atualizar leitura"
             , changeSignLabel = "Trocar signo"
+            , aboutSign = "Conheça o signo de "
+            , masterGuide = "Entenda os mestres e os raios"
+            , cycleGuide = "Como interpretar seu biorritmo"
             , manualSignLabel = "Você escolheu este signo. O mestre e o biorritmo continuam usando sua data de nascimento."
             , readingNav = "Seções da leitura"
             , masterNav = "Mestre"
@@ -153,6 +159,9 @@ copy locale =
             { birthdayTitle = "Birth date"
             , updateReadingLabel = "Update reading"
             , changeSignLabel = "Change sign"
+            , aboutSign = "More about "
+            , masterGuide = "Understanding ascended masters and rays"
+            , cycleGuide = "How to read your biorhythm"
             , manualSignLabel = "You chose this sign. Your master and biorhythm still use your birth date."
             , readingNav = "Reading sections"
             , masterNav = "Master"

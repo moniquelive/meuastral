@@ -3,7 +3,7 @@ title: "Privacy policy"
 translationKey: privacy
 description: "How MeuAstral handles local storage, advertising, analytics, and privacy."
 date: 2026-06-14
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 author: MeuAstral
 ads: false
 ---
@@ -18,7 +18,9 @@ Optional cookie preferences are saved in `meuastral.cookieConsent`. That record 
 
 ## Cookies, ads, and measurement
 
-The cookie notice controls whether MeuAstral uses Google Analytics to measure site traffic. Analytics is off by default. If you decline or your browser sends a Global Privacy Control (GPC) signal, the site does not load Analytics. To change your choice, use “Cookie preferences” in the footer.
+Google Analytics 4 is off by default. If you accept analytics, MeuAstral uses it to count visits and understand which pages people read. Linking Analytics with Google AdSense lets us compare traffic and ad revenue by page. We do not send your birth date to Analytics.
+
+If you decline or your browser sends a Global Privacy Control (GPC) signal, the site does not load Analytics. To change your choice or turn off analytics, use “Cookie preferences” in the footer.
 
 Readings remain available either way. On pages with advertising, MeuAstral loads Google AdSense regardless of your analytics choice. Accepting analytics does not grant permission to personalize ads. Google may use cookies or local storage, including to detect fraud. Learn how Google uses data on [partner sites](https://policies.google.com/technologies/partner-sites?hl=en).
 

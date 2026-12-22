@@ -55,7 +55,7 @@
     });
   </script>
   {{ if and $allowAds $enableDisplayAds }}{{ with .Site.Params.adsenseAccount }}
-  <script async defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ . }}" crossorigin="anonymous"></script>
+  <script async defer src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ . }}" crossorigin="anonymous" onerror="document.documentElement.classList.add('ads-unavailable')"></script>
   {{ end }}{{ end }}
   <title>{{ $title }}</title>
 </head>

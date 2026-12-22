@@ -3,7 +3,7 @@ title: "How MeuAstral is funded"
 translationKey: funding
 description: "How MeuAstral stays free through advertising while keeping readings available to visitors."
 date: 2026-06-14
-lastmod: 2026-12-18
+lastmod: 2026-12-22
 author: MeuAstral
 ---
 
@@ -15,7 +15,7 @@ Advertising helps cover hosting, development, content review, and technical main
 
 ## How ads are handled
 
-The site may load advertising scripts only on pages eligible for ads. Pages such as contact, privacy policy, and who maintains MeuAstral may be marked internally with `ads: false` so the ad script does not load.
+On each sign’s page, a block labeled “Advertisements” may appear after the daily horoscope. We also test automatic ads at the top of the screen and along the side of wide screens. Pages about the site, including contact and privacy, remain ad-free.
 
 The cookie notice lets you choose whether MeuAstral can measure site traffic. If you decline, readings remain available and Google AdSense may still show ads.
 

@@ -35,6 +35,7 @@ import Time exposing (Month(..), Weekday(..))
 
 type alias Model =
     { isHome : Bool
+    , readingLinks : Dict.Dict String String
     , today : Maybe Date
     , datePickerData : DatePicker.Model
     , selectedDate : Maybe Date
@@ -80,6 +81,7 @@ widgetTabFromString value =
 
 type alias Flags =
     { isHome : Bool
+    , readingLinks : List ( String, String )
     , initialTab : String
     , userBirthday : Maybe String
     , initialSign : Maybe String
@@ -95,6 +97,9 @@ init flags =
 
         initialTab =
             widgetTabFromString flags.initialTab
+
+        readingLinks =
+            Dict.fromList flags.readingLinks
 
         initialSign =
             flags.initialSign
@@ -123,6 +128,7 @@ init flags =
                     DatePicker.init "my-datepicker-id"
             in
             ( { isHome = flags.isHome
+              , readingLinks = readingLinks
               , today = Nothing
               , datePickerData = datePickerData
               , selectedDate = Nothing
@@ -148,6 +154,7 @@ init flags =
                     DatePicker.initFromDate "my-datepicker-id" userDoB
             in
             ( { isHome = flags.isHome
+              , readingLinks = readingLinks
               , today = Nothing
               , datePickerData = datePickerData
               , selectedDate = Just userDoB
@@ -642,11 +649,13 @@ readingSections model birthday today =
                     AscentMasterTab ->
                         [ readingTitle area copy.ascentMasterTitle
                         , AscentMasterView.content model.locale model.ascentMaster
+                        , readingLink model "guide-ascended-masters-rays" copy.masterGuide
                         ]
 
                     BiorhythmTab ->
                         [ readingTitle area copy.biorhythmTitle
                         , BiorhythmView.content model.locale ageInDays
+                        , readingLink model "guide-biorhythm-cycles" copy.cycleGuide
                         ]
                 )
     in
@@ -662,6 +671,19 @@ readingSections model birthday today =
             ]
         , div [ class "meuastral-reading", HA.id "reading-panel" ] (List.map section areas)
         ]
+
+
+readingLink : Model -> String -> String -> Html msg
+readingLink model key label =
+    case Dict.get key model.readingLinks of
+        Just url ->
+            H.a [ class "text-link", HA.href url ]
+                [ H.text label
+                , H.span [ HA.attribute "aria-hidden" "true" ] [ H.text "→" ]
+                ]
+
+        Nothing ->
+            H.text ""
 
 
 readingTitle : WidgetTab -> String -> Html Msg
@@ -690,6 +712,12 @@ horoscopePanel model =
 
         pickerOpen =
             model.isSignPickerOpen
+
+        sign =
+            selectedHoroscope model
+
+        showReading =
+            model.horoscopeStatus == HoroscopeReady && not pickerOpen
     in
     div
         (if pickerOpen then
@@ -719,9 +747,9 @@ horoscopePanel model =
         , HoroscopeView.content SelectHoroscopeId
             (horoscopeStatusMessage copy model.horoscopeStatus)
             pickerOpen
-            (selectedHoroscope model)
+            sign
             model.horoscopes
-        , if model.horoscopeStatus == HoroscopeReady && not pickerOpen && Locale.toQueryParam model.locale == "en-US" then
+        , if showReading && Locale.toQueryParam model.locale == "en-US" then
             H.p [ class "meuastral-horoscope__attribution" ]
                 [ H.a
                     [ HA.href "https://zodiactimeline.com" ]
@@ -732,6 +760,11 @@ horoscopePanel model =
             H.text ""
         , if model.isManualSign && model.selectedDate /= Nothing && not pickerOpen && model.selectedHoroscopeId /= horoscopeIdForDate model.selectedDate then
             H.p [ class "meuastral-sign-hint" ] [ H.text copy.manualSignLabel ]
+
+          else
+            H.text ""
+        , if showReading then
+            readingLink model ("horoscope-" ++ sign.id) (copy.aboutSign ++ sign.name)
 
           else
             H.text ""

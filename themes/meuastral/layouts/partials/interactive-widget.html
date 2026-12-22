@@ -1,7 +1,13 @@
 {{- $page := .page -}}
 {{- $isEnglish := eq $page.Site.Language.Lang "en" -}}
 {{- $initialTab := .initialTab | default "horoscope" -}}
-<div class="home-app-mount" data-elm-mount data-elm-state="loading" data-elm-initial-tab="{{ $initialTab }}">
+{{- $links := dict -}}
+{{- range $page.Site.RegularPages -}}
+  {{- if or .Params.sign (in (slice "guide-ascended-masters-rays" "guide-biorhythm-cycles") .TranslationKey) -}}
+    {{- $links = merge $links (dict .TranslationKey .RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+<div class="home-app-mount" data-elm-mount data-elm-state="loading" data-elm-initial-tab="{{ $initialTab }}" data-reading-links="{{ $links | jsonify }}">
   <div id="elm-root" data-elm-root>
     <noscript><p>{{ $page.Site.Language.Params.noscript }}</p></noscript>
     <a class="text-link" href="{{ cond $isEnglish "/en/horoscope/" "/horoscopo/" }}">{{ cond $isEnglish "Read the daily horoscope by sign" "Ver o horóscopo diário por signo" }} <span aria-hidden="true">→</span></a>

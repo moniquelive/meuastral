@@ -65,7 +65,8 @@ describe("Daily horoscope pages", () => {
   it("replaces only the crawlable daily-reading placeholder", () => {
     const html = [
       "<main>",
-      '<section class="daily-horoscope" data-daily-horoscope><p>Fallback</p></section>',
+      '<section class="daily-horoscope" data-daily-horoscope=unavailable><p>Fallback</p></section>',
+      '<aside class="ad-slot" hidden></aside>',
       "<section><p>Evergreen copy</p></section>",
       "</main>",
     ].join("");
@@ -75,6 +76,7 @@ describe("Daily horoscope pages", () => {
       [
         "<main>",
         "<section data-daily-horoscope>Today</section>",
+        '<aside class="ad-slot" hidden></aside>',
         "<section><p>Evergreen copy</p></section>",
         "</main>",
       ].join(""),

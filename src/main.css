@@ -381,6 +381,9 @@
 }
 
 .meuastral-reading-section > h2 { margin-bottom: 1rem; }
+.meuastral-reading-section > .text-link { margin-top: .75rem; }
+.meuastral-horoscope .text-link { justify-self: start; }
+
 .meuastral-cycles,
 .meuastral-masters { display: grid; gap: 1rem; }
 
