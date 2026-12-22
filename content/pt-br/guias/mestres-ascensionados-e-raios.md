@@ -1,9 +1,9 @@
 ---
 title: "O que são mestres ascensionados e raios no MeuAstral"
 translationKey: guide-ascended-masters-rays
-description: "Guia para entender a leitura de mestres ascensionados, raios espirituais e arcanjos como linguagem simbólica de reflexão."
+description: "Busque mestres por nome e entenda o papel dos raios espirituais e dos arcanjos na leitura simbólica do MeuAstral."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-22
 author: MeuAstral
 weight: 30
 ---

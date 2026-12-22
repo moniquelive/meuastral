@@ -1,0 +1,72 @@
+{{- $en := eq .Site.Language.Lang "en" -}}
+{{- $lang := cond $en "en" "pt" -}}
+{{- $catalog := .Site.Data.masters -}}
+{{- $entries := slice -}}
+{{- range $catalog.readings -}}
+  {{- $entries = $entries | append (merge . (dict "display" .name "group" "reading" "source" $catalog.readingSource "page" $catalog.readingPage)) -}}
+{{- end -}}
+{{- range $catalog.tradition -}}
+  {{- $display := cond $en (.englishName | default .name) .name -}}
+  {{- $entries = $entries | append (merge . (dict "display" $display "group" "other")) -}}
+{{- end -}}
+<section class="master-catalog" id="catalog" aria-labelledby="catalog-title">
+  <div class="master-catalog__heading">
+    <h2 id="catalog-title">{{ cond $en "Ascended masters directory" "Catálogo de mestres" }}</h2>
+    <a class="text-link" href="#rays">{{ cond $en "Read about the rays" "Ler sobre os raios" }} <span aria-hidden="true">↓</span></a>
+  </div>
+  <p class="lead">{{ cond $en "Explore the seven masters in the birth date reading and other figures in the Bridge to Freedom tradition. Roles vary by source." "Conheça os sete mestres da leitura por data e outras figuras da tradição da Ponte para a Liberdade. As atribuições variam entre as obras." }}</p>
+  <div class="master-catalog__filters" hidden>
+    <label>{{ cond $en "Search by name" "Buscar por nome" }}
+      <input id="catalog-search" type="search" autocomplete="off" placeholder="{{ cond $en "Try Kuthumi or Rowena" "Ex.: Kuthumi ou Rowena" }}">
+    </label>
+    <label>{{ cond $en "Show" "Exibir" }}
+      <select>
+        <option value="">{{ cond $en "All names" "Todos os nomes" }}</option>
+        <option value="reading">{{ cond $en "Birth date reading" "Leitura por data" }}</option>
+        <option value="other">{{ cond $en "Other figures" "Outros nomes da tradição" }}</option>
+      </select>
+    </label>
+  </div>
+  <p class="master-catalog__count" role="status"></p>
+  <div class="master-catalog__list faq-list">
+    {{- range sort $entries "display" }}
+      {{- $copy := index . $lang -}}
+      {{- $source := index $catalog.sources .source -}}
+      <details data-group="{{ .group }}" data-names="{{ .name }} {{ .englishName | default "" }} {{ .aliases | default "" }}">
+        <summary><span>{{ .display }}<small>{{ index $copy 0 }}</small></span></summary>
+        <p>{{ index $copy 1 }}</p>
+        <a href="{{ $source.url }}#page={{ .page }}" type="application/pdf"><cite lang="en">{{ $source.title }}</cite> · PDF, p. {{ .page }}</a>
+      </details>
+    {{- end }}
+  </div>
+</section>
+<script>
+  (() => {
+    const catalog = document.getElementById('catalog');
+    const input = catalog.querySelector('input');
+    const group = catalog.querySelector('select');
+    const count = catalog.querySelector('[role="status"]');
+    const entries = catalog.querySelectorAll('details');
+    const normalize = text => text.normalize('NFD').replace(/[\u0300-\u036f]/g, '')
+      .toLowerCase().replace(/[^a-z0-9]+/g, ' ').trim();
+    const filter = () => {
+      const words = normalize(input.value).replace(/^(?:mestre|mestra|master|lady master) /, '').split(' ');
+      let matches = 0;
+      for (const entry of entries) {
+        const names = normalize(entry.dataset.names);
+        entry.hidden = (group.value && entry.dataset.group !== group.value)
+          || !words.every(word => names.includes(word));
+        if (!entry.hidden) matches++;
+      }
+      count.textContent = matches
+        ? matches + {{ cond $en " of " " de " }} + entries.length + {{ cond $en " names" " nomes" }}
+        : {{ cond $en "No results. Try another name or select all names." "Nenhum resultado. Tente outro nome ou selecione todos os nomes." }};
+    };
+
+    input.addEventListener('input', filter);
+    group.addEventListener('change', filter);
+    window.addEventListener('pageshow', filter);
+    catalog.querySelector('.master-catalog__filters').hidden = false;
+    filter();
+  })();
+</script>

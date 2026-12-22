@@ -12,6 +12,11 @@
     <section class="content-tool" id="{{ .Params.widgetId | default "calculadora" }}" aria-labelledby="content-tool-title">
       <h1 id="content-tool-title">{{ .Params.widgetTitle }}</h1>
       <p class="lead">{{ .Params.widgetDescription }}</p>
+      {{ if $isMasterWidget }}
+      {{ with .Site.GetPage (cond $isEnglish "/guides/ascended-masters-and-rays" "/guias/mestres-ascensionados-e-raios") }}
+      <a class="text-link" href="{{ .RelPermalink }}#catalog">{{ cond $isEnglish "Browse all masters by name" "Consultar mestres por nome" }} <span aria-hidden="true">→</span></a>
+      {{ end }}
+      {{ end }}
       {{ partial "interactive-widget.html" (dict "page" . "initialTab" (.Params.initialTab | default "biorhythm")) }}
     </section>
     {{ else }}
@@ -27,7 +32,9 @@
       {{ with $author }}{{ $byLabel }} {{ . }}{{ end }}
       {{ if gt .Lastmod.Year 1 }}{{ with $author }} · {{ end }}{{ $updatedLabel }} {{ .Lastmod.Format (cond $isEnglish "Jan 2, 2006" "02/01/2006") }}{{ end }}
     </p>
-    <div class="prose content-prose">
+    {{- $isMasterGuide := eq .TranslationKey "guide-ascended-masters-rays" -}}
+    {{ if $isMasterGuide }}{{ partial "master-catalog.html" . }}{{ end }}
+    <div class="prose content-prose"{{ if $isMasterGuide }} id="rays" tabindex="-1"{{ end }}>
       {{ .Content }}
     </div>
     {{ if .Params.interactiveWidget }}

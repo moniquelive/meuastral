@@ -1,0 +1,164 @@
+# Page numbers refer to the PDF viewer, since the scans show two printed pages per sheet.
+sources:
+  book1:
+    title: The Ascended Masters Write the Book of Life (1974)
+    url: https://thebridgetospiritualfreedom.org/Journals/Archives/Books/AMWBL/AMWTBOL_page_1-83.pdf
+  book2:
+    title: The Ascended Masters Write the Book of Life (1974)
+    url: https://thebridgetospiritualfreedom.org/Journals/Archives/Books/AMWBL/AMWTBOL_page_84-165.pdf
+  basics:
+    title: The Basics of the Bridge to Spiritual Freedom Teaching (1990)
+    url: https://thebridgetospiritualfreedom.org/Journals/Archives/Books/1/Basics_of_TBSF/The_Basics_of_the_BTSF_Teachings.pdf
+
+# Only these seven entries correspond to the birth-date reading in AscentMasters.elm.
+readingSource: book1
+readingPage: 38
+readings:
+  - name: El Morya
+    pt: [1º raio · Azul, "El Morya representa a vontade em ação. Na leitura do MeuAstral, a fé aparece na decisão de dar o primeiro passo e assumir responsabilidade por ele."]
+    en: [1st ray · Blue, "El Morya represents will in action. In a MeuAstral reading, faith takes the form of a first step and the willingness to accept responsibility for it."]
+  - name: Lanto
+    pt: [2º raio · Dourado, "Lanto aparece como educador. A sabedoria do raio dourado envolve tanto a paciência de estudar quanto a generosidade de ensinar."]
+    en: [2nd ray · Gold, "Lanto appears as a teacher. The wisdom of the golden ray involves both the patience to study and the generosity to teach."]
+  - name: Rowena
+    aliases: Lady Rowena
+    pt: [3º raio · Rosa, "A tradição associa Rowena ao amor. No MeuAstral, esse tema aparece no incentivo a quem está começando e na atenção à beleza do cotidiano."]
+    en: [3rd ray · Pink, "The tradition connects Rowena with love. MeuAstral explores this through encouragement for beginners and attention to everyday beauty."]
+  - name: Serapis Bey
+    aliases: Seraphys Bey, Seraphis Bay, Seraphis Bey
+    pt: [4º raio · Branco, "O mestre que aparece na leitura como Seraphys Bey é chamado de Serapis Bey no livro. Seu raio reúne pureza, disciplina e harmonia."]
+    en: [4th ray · White, "Serapis Bey is associated with purity, discipline and harmony. The Portuguese reading also uses the spelling Seraphys Bey."]
+  - name: Hilarion
+    pt: [5º raio · Verde, "O raio de Hilarion reúne a busca da verdade e o cuidado. A leitura convida a observar os fatos antes de tirar conclusões."]
+    en: [5th ray · Green, "Hilarion’s ray brings together the search for truth and the practice of care. The reading invites you to look at the facts before drawing conclusions."]
+  - name: Nada
+    aliases: Lady Nada
+    pt: [6º raio · Rubi, "Na leitura de Nada, a devoção ganha forma no serviço aos outros. O raio rubi destaca a cooperação e o trabalho pela paz."]
+    en: [6th ray · Ruby, "In Nada’s reading, devotion takes the form of service to others. The ruby ray highlights cooperation and working for peace."]
+  - name: Saint Germain
+    aliases: Saint German, Saint-Germain
+    pt: [7º raio · Violeta, "A chama violeta de Saint Germain simboliza transformação e liberdade. A grafia Saint German na leitura por data se refere ao mesmo mestre."]
+    en: [7th ray · Violet, "Saint Germain’s violet flame symbolizes transformation and freedom. The spelling Saint German in the Portuguese reading refers to the same master."]
+
+# Other figures in the cited texts. Their roles vary by publication.
+tradition:
+  - name: Aeolus
+    aliases: Éolo, Maha Chohan
+    source: book2
+    page: 27
+    pt: [Transmissão de responsabilidades, "O livro narra uma cerimônia em que Aeolus deixa a função de Maha Chohan. O manto que simboliza essa responsabilidade passa a Paulo, o Veneziano."]
+    en: [Passing on responsibility, "The book describes a ceremony in which Aeolus leaves the office of Maha Chohan. The mantle representing that responsibility passes to Paul the Venetian."]
+  - name: Confúcio
+    englishName: Confucius
+    source: book2
+    page: 13
+    pt: [Sabedoria e ensino, "A tabela de dirigentes dos raios associa Confúcio à sabedoria do segundo raio. Outra passagem do mesmo livro associa esse raio a Lanto, como faz a leitura do MeuAstral."]
+    en: [Wisdom and teaching, "The table of ray directors links Confucius to the wisdom of the second ray. Another passage in the same book associates this ray with Lanto, as does MeuAstral."]
+  - name: Deusa da Liberdade
+    englishName: Goddess of Liberty
+    source: basics
+    page: 24
+    pt: [Conselho Cármico, "A publicação usa esse título para uma das figuras do conselho que, segundo a tradição, se reúne para ouvir pedidos em benefício da humanidade."]
+    en: [Karmic Board, "The publication uses this title for a member of the board that, in this tradition, meets to hear petitions on behalf of humanity."]
+  - name: Djwhal Khul
+    aliases: Dwjal Kuhl, Djwal Khul
+    source: basics
+    page: 23
+    pt: [Ensino espiritual, "Na seção sobre os instrutores do mundo, o manual usa a grafia Dwjal Kuhl e apresenta o mestre ao lado de Kuthumi e Lanto."]
+    en: [Spiritual teaching, "The handbook spells his name Dwjal Kuhl and lists him alongside Kuthumi and Lanto in its section on world teachers."]
+  - name: Gautama
+    aliases: Buda Gautama, Gautama Buddha
+    source: book2
+    page: 25
+    pt: [Sucessão de Sanat Kumara, "Neste relato, Gautama sucede a Sanat Kumara na função que o livro chama de Senhor do Mundo. É uma interpretação própria dessa tradição espiritual."]
+    en: [Successor to Sanat Kumara, "In this account, Gautama succeeds Sanat Kumara in the role the book calls Lord of the World. This interpretation belongs to this spiritual tradition."]
+  - name: Jesus
+    aliases: Jesus Cristo, Jesus Christ
+    source: book1
+    page: 23
+    pt: [Devoção e serviço, "Na passagem sobre a sexta esfera, Jesus precede Nada na direção do raio. O texto reúne Jesus, Nada e Maria em uma descrição do serviço espiritual."]
+    en: [Devotion and service, "In the passage on the sixth sphere, Jesus precedes Nada as director of the ray. The text describes Jesus, Nada and Mary serving together."]
+  - name: João, o Amado
+    englishName: John the Beloved
+    source: basics
+    page: 23
+    pt: [Tradição do raio rubi, "O manual de 1990 apresenta João à frente do sexto raio. Na leitura por data e na lista de 1974, quem ocupa essa posição é Nada."]
+    en: [Ruby ray tradition, "The 1990 handbook places John at the head of the sixth ray. The birth date reading and the 1974 list both place Nada in that role."]
+  - name: Kuthumi
+    aliases: Koot Hoomi, Kut Humi
+    source: book2
+    page: 11
+    pt: [Ensino espiritual, "O livro atribui a Kuthumi e Lanto a tarefa de formar quem transmite ensinamentos espirituais em diferentes comunidades religiosas."]
+    en: [Spiritual teaching, "The book gives Kuthumi and Lanto the shared task of preparing people who teach in different religious communities."]
+  - name: Kwan Yin
+    aliases: Kuan Yin, Quan Yin, Guanyin
+    source: basics
+    page: 24
+    pt: [Misericórdia, "O manual apresenta Kwan Yin como figura da misericórdia no Conselho Cármico. Nesse relato, a ajuda a quem errou ocupa o lugar da punição."]
+    en: [Mercy, "The handbook describes Kwan Yin as a figure of mercy on the Karmic Board. In this account, the board offers help to those who have made mistakes."]
+  - name: Maitreya
+    aliases: Lord Divino
+    source: basics
+    page: 23
+    pt: [Instrutor do mundo, "O manual também chama Maitreya de Lord Divino. A seção sobre o Buda e os instrutores do mundo descreve sua trajetória como educador espiritual."]
+    en: [World teacher, "The handbook also calls Maitreya Lord Divino. Its section on the Buddha and the world teachers describes his role as a spiritual teacher."]
+  - name: Maria de Nazaré
+    englishName: Mother Mary
+    aliases: Mãe Maria, Mary of Nazareth
+    source: book1
+    page: 23
+    pt: [Serviço espiritual, "Maria, mãe de Jesus, aparece na passagem sobre a sexta esfera. A leitura de Nada retoma a imagem das duas trabalhando juntas em benefício da humanidade."]
+    en: [Spiritual service, "Mary, the mother of Jesus, appears in the passage on the sixth sphere. The Portuguese reading for Nada recalls the image of the two working together for humanity."]
+  - name: Miriam
+    aliases: Lady Miriam
+    source: basics
+    page: 23
+    pt: [Tradição do raio azul, "Na tabela de 1990, Lady Miriam dirige o primeiro raio. O MeuAstral mantém El Morya no cálculo por data, conforme a lista de 1974."]
+    en: [Blue ray tradition, "The 1990 table names Lady Miriam as director of the first ray. MeuAstral uses El Morya in the birth date reading, following the 1974 list."]
+  - name: Pallas Athena
+    aliases: Palas Atena, Pallas Athene
+    source: basics
+    page: 24
+    pt: [Verdade, "O manual associa Pallas Athena à verdade e a inclui entre as figuras que ouvem os pedidos apresentados ao Conselho Cármico."]
+    en: [Truth, "The handbook associates Pallas Athena with truth and names her among those who hear petitions before the Karmic Board."]
+  - name: Paulo, o Veneziano
+    englishName: Paul the Venetian
+    aliases: Maha Chohan
+    source: book2
+    page: 25
+    pt: [Antecessor de Rowena, "O livro conta que Paulo passou a exercer a função de Maha Chohan. Rowena assumiu então a direção do terceiro raio, associado ao amor."]
+    en: [Rowena’s predecessor, "The book describes Paul taking on the office of Maha Chohan. Rowena then took over the third ray, associated with love."]
+  - name: Portia
+    aliases: Lady Portia, Pórtia
+    source: basics
+    page: 24
+    pt: [Justiça, "Portia representa a justiça no Conselho Cármico. O manual descreve esse conselho como um espaço de escuta e de reparação de erros."]
+    en: [Justice, "Portia represents justice on the Karmic Board. The handbook describes the board as a place to hear petitions and make amends."]
+  - name: Saithrhu
+    aliases: Grande Diretor Divino, Great Divine Director
+    source: basics
+    page: 24
+    pt: [Conselho Cármico, "Grande Diretor Divino é o título que o manual dá a Saithrhu na lista dos integrantes do Conselho Cármico."]
+    en: [Karmic Board, "Great Divine Director is the title the handbook gives Saithrhu in its list of members of the Karmic Board."]
+  - name: Sanat Kumara
+    source: book2
+    page: 25
+    pt: [Antecessor de Gautama, "Na narrativa sobre a origem de Shamballa, Sanat Kumara entrega a Gautama a responsabilidade espiritual pela Terra e retorna a Vênus."]
+    en: [Gautama’s predecessor, "In the account of Shamballa, Sanat Kumara passes spiritual responsibility for Earth to Gautama and returns to Venus."]
+  - name: Shri Magra
+    source: basics
+    page: 24
+    pt: [Conselho Cármico, "O manual inclui Shri Magra entre os integrantes do Conselho Cármico. A lista registra seu nome sem especificar uma virtude individual."]
+    en: [Karmic Board, "The handbook includes Shri Magra among the members of the Karmic Board. The list gives his name without assigning him an individual virtue."]
+  - name: Soo Chee
+    aliases: Lady Soo Chee
+    source: basics
+    page: 23
+    pt: [Tradição do segundo raio, "Lady Soo Chee aparece na tabela de 1990 como dirigente do segundo raio, descrito ali como amarelo. O MeuAstral usa Lanto e a cor dourada."]
+    en: [Second ray tradition, "The 1990 table names Lady Soo Chee as director of the second ray and gives its color as yellow. MeuAstral uses Lanto and gold."]
+  - name: Vista
+    aliases: Elohim Vista, Cyclopea, Ciclópea
+    source: basics
+    page: 24
+    pt: [Elohim do Conselho Cármico, "O manual identifica Vista como um Elohim e usa a imagem do olho que tudo vê. Sua presença nesta lista ajuda a distinguir os integrantes do conselho dos sete mestres da leitura."]
+    en: [Elohim on the Karmic Board, "The handbook identifies Vista as an Elohim and uses the image of the all-seeing eye. The board includes figures beyond the seven masters used in the birth date reading."]

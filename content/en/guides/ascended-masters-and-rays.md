@@ -1,9 +1,9 @@
 ---
 title: "What ascended masters and rays mean in MeuAstral"
 translationKey: guide-ascended-masters-rays
-description: "A guide to reading ascended masters, spiritual rays, and archangels as symbolic language for reflection."
+description: "Search for masters by name and learn how spiritual rays and archangels feature in a symbolic MeuAstral reading."
 date: 2026-06-14
-lastmod: 2026-06-14
+lastmod: 2026-12-22
 author: MeuAstral
 weight: 30
 ---
