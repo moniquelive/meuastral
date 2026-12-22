@@ -1,46 +1,64 @@
 {{- $isEnglish := eq .Site.Language.Lang "en" -}}
 <footer class="site-footer">
-  <div class="site-footer__inner">
-    <div class="site-footer__brand">
-      <img src="{{ "/logo-390.png" | relURL }}" alt="MeuAstral" width="138" height="70" loading="lazy">
-      <p>{{ .Site.Language.Params.brandTagline }}</p>
-    </div>
+  <details>
+    <summary>{{ cond $isEnglish "Site links" "Links do site" }}</summary>
+    <div class="site-footer__inner">
+      <div class="site-footer__brand">
+        <img src="{{ "/logo-390.png" | relURL }}" alt="MeuAstral" width="138" height="70" loading="lazy">
+        <p>{{ .Site.Language.Params.brandTagline }}</p>
+      </div>
 
-    <div class="site-footer__navs">
-      <nav aria-label="{{ cond $isEnglish "Explore MeuAstral" "Explore o MeuAstral" }}">
-        <strong>{{ cond $isEnglish "Explore" "Explore" }}</strong>
-        <a href="{{ "/" | relLangURL }}">{{ .Site.Language.Params.homeLabel }}</a>
-        {{ with .Site.GetPage "/guides" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.guidesLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/guias" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.guidesLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/horoscope" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.horoscopeLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/horoscopo" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.horoscopeLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/biorhythm-calculator" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.biorhythmLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/biorritmo" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.biorhythmLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/ascended-masters" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.ascendedMastersLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/mestres-ascensionados" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.ascendedMastersLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/methodology" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.methodologyLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/metodologia" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.methodologyLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.aboutLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/sobre" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.aboutLabel }}</a>{{ end }}
-      </nav>
+      <div class="site-footer__navs">
+        <nav aria-label="{{ cond $isEnglish "Explore MeuAstral" "Explore o MeuAstral" }}">
+          <strong>{{ cond $isEnglish "Explore" "Explore" }}</strong>
+          <a href="{{ "/" | relLangURL }}">{{ .Site.Language.Params.homeLabel }}</a>
+          {{ with .Site.GetPage "/guides" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.guidesLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/guias" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.guidesLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/horoscope" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.horoscopeLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/horoscopo" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.horoscopeLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/biorhythm-calculator" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.biorhythmLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/biorritmo" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.biorhythmLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/ascended-masters" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.ascendedMastersLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/mestres-ascensionados" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.ascendedMastersLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/methodology" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.methodologyLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/metodologia" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.methodologyLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/about" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.aboutLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/sobre" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.aboutLabel }}</a>{{ end }}
+        </nav>
 
-      <nav aria-label="{{ cond $isEnglish "Policies and contact" "Políticas e contato" }}">
-        <strong>{{ cond $isEnglish "Trust" "Confiança" }}</strong>
-        {{ with .Site.GetPage "/editorial-policy" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.editorialLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/politica-editorial" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.editorialLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/privacy-policy" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.privacyLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/politica-de-privacidade" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.privacyLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/terms" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.termsLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/termos-de-uso" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.termsLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/contact" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.contactLabel }}</a>{{ end }}
-        {{ with .Site.GetPage "/contato" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.contactLabel }}</a>{{ end }}
-        {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Site.Language.Params.hreflang | default .Site.Language.Params.locale }}">{{ cond $isEnglish "Versão em português" "English version" }}</a>{{ end }}
-        <a href="#" data-cookie-preferences>{{ .Site.Language.Params.cookiePreferencesLabel }}</a>
-      </nav>
+        <nav aria-label="{{ cond $isEnglish "Policies and contact" "Políticas e contato" }}">
+          <strong>{{ cond $isEnglish "Trust" "Confiança" }}</strong>
+          {{ with .Site.GetPage "/editorial-policy" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.editorialLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/politica-editorial" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.editorialLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/privacy-policy" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.privacyLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/politica-de-privacidade" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.privacyLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/terms" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.termsLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/termos-de-uso" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.termsLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/contact" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.contactLabel }}</a>{{ end }}
+          {{ with .Site.GetPage "/contato" }}<a href="{{ .RelPermalink }}">{{ $.Site.Language.Params.contactLabel }}</a>{{ end }}
+          {{ range .Translations }}<a href="{{ .RelPermalink }}" hreflang="{{ .Site.Language.Params.hreflang | default .Site.Language.Params.locale }}">{{ cond $isEnglish "Versão em português" "English version" }}</a>{{ end }}
+          <a href="#" data-cookie-preferences>{{ .Site.Language.Params.cookiePreferencesLabel }}</a>
+        </nav>
+      </div>
     </div>
-  </div>
-  <div class="site-footer__bottom">
-    <p>{{ .Site.Language.Params.footerNote }}</p>
-    <p>© {{ now.Year }} MeuAstral</p>
-  </div>
+    <div class="site-footer__bottom">
+      <p>{{ .Site.Language.Params.footerNote }}</p>
+      <p>© {{ now.Year }} MeuAstral</p>
+    </div>
+  </details>
 </footer>
+<script>
+  (() => {
+    const menu = document.querySelector('.site-footer details');
+    const desktop = matchMedia('(min-width: 60rem)');
+    const syncLayout = () => {
+      menu.open = desktop.matches;
+      menu.querySelector('summary').hidden = desktop.matches;
+    };
+    syncLayout();
+    desktop.addEventListener('change', syncLayout);
+    menu.addEventListener('toggle', () => {
+      if (menu.open && !desktop.matches) menu.scrollIntoView();
+    });
+  })();
+</script>

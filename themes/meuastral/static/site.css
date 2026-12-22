@@ -111,6 +111,7 @@ summary:active {
 .site-header__inner,
 .site-main,
 .content-page,
+.site-footer summary,
 .site-footer__inner,
 .site-footer__bottom {
   margin-inline: auto;
@@ -558,7 +559,8 @@ summary:active {
 
 .faq-list details { border-bottom: 1px solid var(--ma-border); }
 
-.faq-list summary {
+.faq-list summary,
+.site-footer summary:not([hidden]) {
   align-items: center;
   column-gap: 1rem;
   cursor: pointer;
@@ -571,7 +573,8 @@ summary:active {
 
 summary::-webkit-details-marker { display: none; }
 
-.faq-list summary::after {
+.faq-list summary::after,
+.site-footer summary::after {
   border-bottom: 2px solid var(--ma-accent);
   border-right: 2px solid var(--ma-accent);
   content: "";
@@ -581,7 +584,8 @@ summary::-webkit-details-marker { display: none; }
   transform: rotate(45deg);
 }
 
-.faq-list details[open] summary::after { transform: rotate(225deg); }
+.faq-list details[open] summary::after,
+.site-footer details[open] summary::after { transform: rotate(225deg); }
 .faq-list p { margin-bottom: 1.25rem; max-width: 68ch; }
 .trust-section p, .project-network__intro { margin-top: .75rem; max-width: 70ch; }
 .project-network__current { color: var(--ma-muted); }
@@ -781,6 +785,10 @@ summary::-webkit-details-marker { display: none; }
   padding-block: 3rem calc(1.25rem + var(--ma-bottom));
 }
 
+.site-footer summary { color: white; }
+.site-footer summary::after { border-color: #ffe2aa; }
+.site-footer summary:focus-visible { outline-offset: -4px; }
+
 .site-footer__inner,
 .site-footer__navs {
   display: grid;
@@ -805,11 +813,19 @@ summary::-webkit-details-marker { display: none; }
   margin-top: 2rem;
 }
 
+@media (width < 60rem) {
+  .site-footer { padding-block: 0 var(--ma-bottom); }
+  .site-footer__bottom { margin-top: 1rem; padding-bottom: 1rem; }
+}
+
 @container page (max-width: 52rem) {
   .cookie-consent__content { grid-template-columns: minmax(0, 1fr); }
   .cookie-consent__actions { grid-area: auto; margin-top: .5rem; }
   .sign-grid, .sign-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .site-footer__inner { grid-template-columns: 1fr; }
+  .site-footer__brand { align-items: center; display: flex; gap: 1rem; }
+  .site-footer__brand img { width: 5rem; }
+  .site-footer__brand p { margin-top: 0; }
   .feature-grid { grid-template-columns: minmax(0, 1fr); }
   .feature-card { display: grid; column-gap: .875rem; grid-template-columns: auto minmax(0, 1fr); padding: 1rem; }
   .feature-card__symbol { grid-row: span 2; margin: 0; }
