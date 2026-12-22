@@ -33,8 +33,10 @@
   <meta name="twitter:description" content="{{ $description | plainify | truncate 200 }}">
   <meta name="twitter:image" content="{{ .Site.Params.logo | absURL }}">
   <link rel="canonical" href="{{ .Permalink }}">
-  <link rel="manifest" href="{{ "/manifest.json" | relURL }}">
-  <link rel="icon" href="{{ "/favicon.ico" | relURL }}">
+  <link rel="manifest" href="{{ "/manifest.json" | relURL }}?v=2">
+  <link rel="icon" href="{{ "/favicon.ico" | relURL }}?v=2" sizes="16x16 32x32 48x48">
+  <link rel="icon" href="{{ "/favicon.svg" | relURL }}" type="image/svg+xml" sizes="any">
+  <link rel="apple-touch-icon" href="{{ "/apple-touch-icon.png" | relURL }}" sizes="180x180">
   {{ partial "hreflang.html" . }}
   <link rel="stylesheet" href="{{ "/app.css" | relURL }}">
   {{ partial "structured-data.html" . }}
